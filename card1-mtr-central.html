@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --accent:#7a7a7a; --ink:#16191d; --ink2:#414a54; --ink3:#6b7683;
+  --line:#d8dde3; --bg:#ffffff; --soft:#f4f6f8; --softer:#fafbfc;
+  --k:1.45; --pw:3508px; --ph:4967px;
+  --fs-micro:10.5px; --fs-small:11.5px; --fs-meta:12px; --fs-body:13.2px;
+  --fs-table:12.7px; --fs-h3:14.5px; --fs-h2:22.5px; --fs-h1:39px; --fs-lead:16.5px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#e9ecef}
+body{
+  font-family:"Segoe UI","Microsoft YaHei","PingFang HK","Noto Sans SC","Noto Sans HK","Helvetica Neue",Arial,sans-serif;
+  background:#e9ecef;color:var(--ink);line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+body:not(.a1){
+  --fs-micro:12px; --fs-small:13px; --fs-meta:13px;
+  --fs-body:clamp(14px,1vw,17px); --fs-table:clamp(14px,.95vw,17px);
+  --fs-h3:clamp(17px,1.25vw,21px); --fs-h2:clamp(24px,1.9vw,34px);
+  --fs-h1:clamp(32px,3.2vw,58px); --fs-lead:clamp(16px,1.25vw,21px);
+}
+.card{
+  width:min(1800px,calc(100% - 24px));min-height:calc(100vh - 24px);
+  background:var(--bg);position:relative;overflow:hidden;display:flex;
+  flex-direction:column;align-items:stretch;margin:12px auto;
+  box-shadow:0 4px 24px rgba(22,25,29,.08);
+}
+body.a1{width:var(--pw);background:#fff}
+body.a1 .card{
+  width:calc(var(--pw) / var(--k));zoom:var(--k);min-height:var(--ph);
+  max-width:none;margin:0;box-shadow:none;
+}
+.pad{padding:0 46px}
+h1,.h1sub,.q,.blk,td,th,.chip,.node,.gate,footer{overflow-wrap:anywhere}
+
+/* ---------- header ---------- */
+header{border-bottom:3px solid var(--accent);padding:34px 46px 26px}
+.eyebrow{font-size:var(--fs-micro);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:var(--fs-h1);line-height:1.14;font-weight:700;letter-spacing:-.015em;margin:11px 0 8px;max-width:1330px}
+.h1sub{font-size:var(--fs-lead);color:var(--ink2);line-height:1.5;max-width:1420px}
+.h1sub b{color:var(--ink);font-weight:600}
+.metarow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:19px;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.metabox{padding:10px 14px;border-right:1px solid var(--line);background:var(--softer)}
+.metabox:last-child{border-right:none}
+.metabox .k{font-size:var(--fs-micro);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);font-weight:700}
+.metabox .v{font-size:var(--fs-small);color:var(--ink);font-weight:600;margin-top:3px;line-height:1.4}
+.fit{background:var(--accent);color:#fff}
+.fit .k{color:rgba(255,255,255,.78)}
+.fit .v{color:#fff}
+body:not(.a1) .pgnum{position:static;text-align:right;margin:14px 20px 0;font-size:var(--fs-micro)}
+.pgnum{position:absolute;right:46px;top:36px;font-size:var(--fs-meta);color:var(--ink3);letter-spacing:.1em;text-transform:uppercase}
+
+/* ---------- stage rail ---------- */
+.rail{display:flex;align-items:center;gap:0;padding:18px 46px;background:var(--soft);border-bottom:1px solid var(--line)}
+.stg{flex:1;padding:11px 15px;border-left:4px solid var(--accent);background:#fff;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.stg .t{font-size:var(--fs-small);font-weight:700;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+.stg .d{font-size:var(--fs-micro);color:var(--ink2);margin-top:3px;line-height:1.45}
+.arrow{width:34px;text-align:center;color:var(--ink3);font-size:17px;flex:none}
+
+/* ---------- sections ---------- */
+section{padding:26px 46px 24px;border-bottom:1px solid var(--line)}
+.sh{display:flex;align-items:baseline;gap:13px;margin-bottom:15px;flex-wrap:wrap}
+.sh .num{font-size:var(--fs-meta);font-weight:800;color:#fff;background:var(--accent);width:26px;height:26px;border-radius:2px;display:flex;align-items:center;justify-content:center;flex:none;transform:translateY(3px)}
+.sh h2{font-size:var(--fs-h2);font-weight:700;letter-spacing:-.01em}
+.sh .note{font-size:var(--fs-small);color:var(--ink3);font-style:italic;margin-left:4px}
+
+/* ---------- context quadrants ---------- */
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.q{padding:13px 17px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.q:nth-child(2n){border-right:none}
+.q:nth-last-child(-n+2){border-bottom:none}
+.q .qt{font-size:var(--fs-micro);letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--accent);margin-bottom:7px}
+.q ul{list-style:none}
+.q li{font-size:var(--fs-body);line-height:1.5;color:var(--ink2);padding-left:13px;position:relative;margin-bottom:5px}
+.q li:before{content:"";position:absolute;left:0;top:.65em;width:5px;height:5px;background:var(--accent);border-radius:50%;opacity:.55}
+.q li b{color:var(--ink);font-weight:600}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-size:var(--fs-table)}
+th{background:var(--accent);color:#fff;text-align:left;padding:8px 10px;font-size:var(--fs-micro);letter-spacing:.075em;text-transform:uppercase;font-weight:700;line-height:1.3}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2);line-height:1.48}
+tr:nth-child(even) td{background:var(--softer)}
+td b,td strong{color:var(--ink);font-weight:650}
+td .lbl{display:block;font-size:var(--fs-micro);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:700;margin-bottom:2px}
+.idc{font-weight:800;color:var(--accent);font-size:var(--fs-small);white-space:nowrap}
+.tag{display:inline-block;font-size:var(--fs-micro);font-weight:700;padding:1.5px 5px;border-radius:2px;background:var(--soft);color:var(--ink2);border:1px solid var(--line);margin:0 2px 2px 0;white-space:nowrap}
+.tag.ac{background:var(--accent);color:#fff;border-color:var(--accent)}
+.diag td:first-child{width:150px;font-weight:700;color:var(--ink);font-size:var(--fs-table);background:#fff}
+.diag tr:nth-child(even) td:first-child{background:#fff}
+.diag td:first-child span{display:block;font-size:var(--fs-micro);font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+
+/* ---------- callouts ---------- */
+.callout{border-left:4px solid var(--accent);background:var(--soft);padding:11px 15px;font-size:var(--fs-body);color:var(--ink2);line-height:1.5;margin-top:13px;border-radius:0 3px 3px 0}
+.callout b{color:var(--ink)}
+.quote{font-style:italic}
+
+/* ---------- CDE pipeline ---------- */
+.pipe{display:flex;align-items:stretch;gap:0;margin-bottom:14px}
+.node{flex:1;border:1px solid var(--line);border-top:3px solid var(--accent);padding:9px 11px;background:#fff;border-radius:2px}
+.node .nt{font-size:var(--fs-small);font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.node .nd{font-size:var(--fs-micro);color:var(--ink2);line-height:1.45;margin-top:3px}
+.gate{width:96px;flex:none;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:0 4px}
+.gate .gt{font-size:var(--fs-micro);font-weight:800;letter-spacing:.05em;color:var(--ink);text-transform:uppercase}
+.gate .gd{font-size:var(--fs-micro);color:var(--ink3);line-height:1.35;margin-top:2px}
+.gate .ga{color:var(--accent);font-size:15px;line-height:1;margin-bottom:3px}
+
+/* ---------- column blocks ---------- */
+.cols{display:grid;gap:20px}
+.c2{grid-template-columns:1fr 1fr}
+.c3{grid-template-columns:1fr 1fr 1fr}
+.blk h3{font-size:var(--fs-h3);font-weight:700;margin-bottom:8px;padding-bottom:5px;border-bottom:2px solid var(--accent);display:inline-block}
+.blk ul{list-style:none}
+.blk li{font-size:var(--fs-body);line-height:1.5;color:var(--ink2);padding-left:14px;position:relative;margin-bottom:6px}
+.blk li:before{content:"";position:absolute;left:1px;top:.65em;width:6px;height:2px;background:var(--accent)}
+.blk li b{color:var(--ink);font-weight:650}
+
+/* ---------- extension chips ---------- */
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.chip{border:1px solid var(--line);border-left:3px solid var(--accent);padding:9px 12px;border-radius:0 3px 3px 0;background:var(--softer)}
+.chip .ct{font-size:var(--fs-micro);font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.055em;margin-bottom:4px}
+.chip .cd{font-size:var(--fs-small);color:var(--ink2);line-height:1.48}
+
+/* ---------- footer ---------- */
+footer{padding:24px 46px 30px;background:var(--ink);color:#c9d1d9;margin-top:auto}
+footer .ft{font-size:var(--fs-small);letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#fff;margin-bottom:11px}
+.wmap{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.w{border-left:2px solid rgba(255,255,255,.28);padding-left:10px}
+.w .wp{font-size:calc(var(--fs-h2) * .84);font-weight:800;color:#fff;line-height:1}
+.w .wl{font-size:var(--fs-small);margin-top:3px;line-height:1.4;color:#aeb9c4}
+.fnote{font-size:var(--fs-small);line-height:1.55;color:#95a3b1;border-top:1px solid #2d353d;padding-top:12px}
+.fnote b{color:#dfe6ec}
+
+/* ---------- responsive webpage layout; A1 export keeps the poster grid ---------- */
+@media screen and (max-width:1600px){
+  body:not(.a1) header,body:not(.a1) section,body:not(.a1) footer{padding-left:clamp(18px,3vw,38px);padding-right:clamp(18px,3vw,38px)}
+  body:not(.a1) .rail{padding-left:clamp(18px,3vw,38px);padding-right:clamp(18px,3vw,38px)}
+  body:not(.a1) table.requirements,body:not(.a1) table.continuity,body:not(.a1) table.raci{display:block}
+  body:not(.a1) table.requirements thead,body:not(.a1) table.continuity thead,body:not(.a1) table.raci thead{display:none}
+  body:not(.a1) table.requirements tbody,body:not(.a1) table.continuity tbody,body:not(.a1) table.raci tbody{display:grid;gap:12px}
+  body:not(.a1) table.requirements tr,body:not(.a1) table.continuity tr,body:not(.a1) table.raci tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:3px;overflow:hidden;background:#fff}
+  body:not(.a1) table.requirements td,body:not(.a1) table.continuity td,body:not(.a1) table.raci td{display:block;border-bottom:1px solid var(--line);padding:12px 14px;background:#fff}
+  body:not(.a1) table.requirements td:nth-child(1),body:not(.a1) table.requirements td:nth-child(2),body:not(.a1) table.continuity td:nth-child(1),body:not(.a1) table.continuity td:nth-child(2),body:not(.a1) table.raci td:nth-child(1){grid-column:1/-1}
+  body:not(.a1) table.requirements td:nth-child(1){background:var(--soft);border-bottom:2px solid var(--accent)}
+  body:not(.a1) table.requirements td:nth-child(2)::before{content:"Requirement";display:block;font-size:var(--fs-micro);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:800;margin-bottom:5px}
+  body:not(.a1) table.requirements td:nth-child(3)::before{content:"Type & milestone"}
+  body:not(.a1) table.requirements td:nth-child(4)::before{content:"Level of information need"}
+  body:not(.a1) table.requirements td:nth-child(5)::before{content:"Decision served, and why this and not more"}
+  body:not(.a1) table.requirements td:nth-child(6)::before{content:"Acceptance: rule · check · evidence"}
+  body:not(.a1) table.continuity td:nth-child(3)::before{content:"Failure it prevents"}
+  body:not(.a1) table.continuity td:nth-child(4)::before{content:"Evidence that it worked"}
+  body:not(.a1) table.requirements td:nth-child(n+3)::before,body:not(.a1) table.continuity td:nth-child(n+3)::before,body:not(.a1) table.raci td:nth-child(n+2)::before{display:block;font-size:var(--fs-micro);text-transform:uppercase;letter-spacing:.07em;color:var(--accent);font-weight:800;margin-bottom:5px}
+  body:not(.a1) table.raci{--role1:"Task team";--role2:"Lead appointed party";--role3:"Client / landlord";--role4:"Operations / FM"}
+  body:not(.a1) table.raci td:nth-child(2)::before{content:var(--role1)}
+  body:not(.a1) table.raci td:nth-child(3)::before{content:var(--role2)}
+  body:not(.a1) table.raci td:nth-child(4)::before{content:var(--role3)}
+  body:not(.a1) table.raci td:nth-child(5)::before{content:var(--role4)}
+  body:not(.a1) table.raci-station{--role2:"Lead appointed party";--role3:"Client information manager";--role4:"Operations / FM"}
+  body:not(.a1) table.raci-mall{--role2:"Lead appointed party";--role3:"Landlord FM";--role4:"Landlord Leasing"}
+  body:not(.a1) table.raci-campus{--role2:"Lead appointed party";--role3:"Client FM";--role4:"Client Security / EHS"}
+  body:not(.a1) table.diag{display:block}
+  body:not(.a1) table.diag tbody{display:block}
+  body:not(.a1) table.diag tr{display:grid;grid-template-columns:minmax(150px,210px) 1fr;border-bottom:1px solid var(--line)}
+  body:not(.a1) table.diag td{padding:14px;border-bottom:none}
+}
+@media screen and (max-width:1200px){
+  body:not(.a1) .c3{grid-template-columns:1fr}
+  body:not(.a1) .rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  body:not(.a1) .arrow{display:none}
+  body:not(.a1) .pipe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  body:not(.a1) .gate{grid-column:1/-1;width:auto;padding:7px}
+  body:not(.a1) .gate .ga{transform:rotate(90deg);margin:0 0 5px}
+  body:not(.a1) .chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:1000px){
+  body:not(.a1) .c2{grid-template-columns:1fr}
+  body:not(.a1) .metarow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body:not(.a1) .metabox:nth-child(2){border-right:none}
+  body:not(.a1) .metabox:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  body:not(.a1) .wmap{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+}
+@media screen and (max-width:760px){
+  body:not(.a1) .quad{grid-template-columns:1fr}
+  body:not(.a1) .q{border-right:none;border-bottom:1px solid var(--line)}
+  body:not(.a1) .q:last-child{border-bottom:none}
+  body:not(.a1) .sh{gap:9px}
+  body:not(.a1) .sh .note{flex-basis:100%;margin-left:35px}
+  body:not(.a1) table.diag tr{grid-template-columns:1fr}
+  body:not(.a1) table.diag td{padding:12px 14px}
+  body:not(.a1) table.diag td:first-child{border-bottom:1px dashed var(--line);background:var(--soft)}
+}
+@media screen and (max-width:600px){
+  body:not(.a1) .card{width:100%;min-height:100vh;margin:0;box-shadow:none}
+  body:not(.a1) header{padding-top:22px;padding-bottom:22px}
+  body:not(.a1) section{padding-top:22px;padding-bottom:22px}
+  body:not(.a1) .rail,body:not(.a1) .pipe{grid-template-columns:1fr}
+  body:not(.a1) .gate{grid-column:auto}
+  body:not(.a1) table.requirements tr,body:not(.a1) table.continuity tr,body:not(.a1) table.raci tr{grid-template-columns:1fr}
+  body:not(.a1) table.requirements td,body:not(.a1) table.continuity td,body:not(.a1) table.raci td{grid-column:1/-1}
+  body:not(.a1) .chips,body:not(.a1) .wmap{grid-template-columns:1fr}
+  body:not(.a1) .metarow{grid-template-columns:1fr}
+  body:not(.a1) .metabox{border-right:none;border-bottom:1px solid var(--line)}
+  body:not(.a1) .metabox:last-child{border-bottom:none}
+  body:not(.a1) .sh .num{width:24px;height:24px}
+  body:not(.a1) .sh .note{margin-left:33px}
+}
+@media print{
+  @page{size:A1 portrait;margin:0}
+  body{background:#fff}
+  .card{width:594mm;min-height:841mm;margin:0;box-shadow:none}
+}
+
+</style>
+<style>:root{--accent:#A81E22;--k:1.084304}</style>
+<title>Central Station Modification Works — RECO7605 Card 1</title></head>
+<body>
+<div class="card">
+<div class="pgnum">Card 1 of 3</div>
+
+<header>
+  <div class="eyebrow">RECO7605 &middot; Through-Life Information Management Proposal &middot; Task Selection Card</div>
+  <h1>Central Station Modification Works Inside a Live, Safety-Critical Interchange</h1>
+  <div class="h1sub">Client is <b>MTR Corporation Limited</b>, the listed operator of Hong Kong&rsquo;s railway under the Mass Transit Railway Ordinance (Cap. 556) and its statutory safety framework. In this project scenario MTRCL is the appointing party and information user; operational duty holders and any separate property or letting entities must be identified in the governance map rather than assumed to be one legal person. The proposal covers station modification and tie-in works and the information that must survive the transition from project model to operating record.</div>
+  <div class="metarow">
+    <div class="metabox"><div class="k">Asset class</div><div class="v">Railway station &mdash; brownfield, underground, multi-level</div></div>
+    <div class="metabox"><div class="k">Lifecycle scope</div><div class="v">Design &rarr; Construction &rarr; Handover, plus stage interfaces</div></div>
+    <div class="metabox"><div class="k">Governance driver</div><div class="v">Safety, configuration control, evidence trail</div></div>
+    <div class="metabox fit"><div class="k">Strongest angle</div><div class="v">Acceptance evidence that a safety auditor can rely on</div></div>
+  </div>
+</header>
+
+<div class="rail">
+  <div class="stg"><div class="t">Design</div><div class="d">Scheme and coordination within assumed non-service windows; system-specific clearance criteria against live track, traction power and signalling.</div></div>
+  <div class="arrow">&#10142;</div>
+  <div class="stg"><div class="t">Construction</div><div class="d">Works executed in short overnight possessions as a project assumption; field deviations are surveyed, approved and recorded against the current baseline.</div></div>
+  <div class="arrow">&#10142;</div>
+  <div class="stg"><div class="t">Handover</div><div class="d">Before opening, the authorised accepting party must accept the record and Operations must be able to act on it, after applicable SSCC/TSSC/EMSD review, testing, commissioning, hazard closure and statutory confirmation.</div></div>
+  <div class="arrow">&#10142;</div>
+  <div class="stg" style="border-left-color:#16191d"><div class="t" style="color:#16191d">Continuity thread</div><div class="d">Persistent functional location and asset class, new component-instance IDs on replacement, and predecessor/successor links with safety evidence.</div></div>
+</div>
+
+<section>
+  <div class="sh"><div class="num">1</div><h2>Selected context</h2><div class="note">Organizational &middot; Asset &middot; Project &middot; Stakeholder &mdash; the four levels the brief asks you to define</div></div>
+  <div class="quad">
+    <div class="q"><div class="qt">Organizational context</div><ul>
+      <li><b>Public value plus commercial continuity.</b> MTRCL is a listed railway operator; service continuity, performance and maintenance matter, while railway safety duties arise from the statutory framework rather than choice.</li>
+      <li>Portfolio question: unplanned station interruption can be worsened by information failure, so the OIR is framed around availability, configuration and safety assurance.</li>
+      <li>Public sources confirm that MTR procures CADD/BIM services, but not the current titles, versions or scope of internal standards. Those documents can be tendered by reference once authorised, version-controlled and made available to bidders.</li>
+    </ul></div>
+    <div class="q"><div class="qt">Asset context</div><ul>
+      <li>Central is served by the Island and Tsuen Wan lines and connects by passage to Hong Kong Station, served by the Tung Chung and Airport Express lines. Disneyland Resort passengers transfer at Sunny Bay, not at Hong Kong Station. The asset includes deep concourses, tunnels and a dense concealed M&amp;E backbone.</li>
+      <li>Railway operational facilities and commercial or let premises may have different ownership, management, retention and access rules; the actual property and O&amp;M boundaries must be confirmed.</li>
+      <li>Existing structures are treated as long-life assets for this scenario. Design life and the reliability of underground utility records are client inputs to confirm, not public facts.</li>
+    </ul></div>
+    <div class="q"><div class="qt">Project context</div><ul>
+      <li><b>Project scenario:</b> modification and tie-in works while the station remains in service, with productive work assumed to fall within overnight non-service possessions.</li>
+      <li>Sequencing and staging information therefore carries decision weight equal to geometry; possession frequency and duration require project confirmation.</li>
+      <li>Phased handover allows areas to open progressively, so the asset record must be acceptable in defined slices rather than only at project end.</li>
+    </ul></div>
+    <div class="q"><div class="qt">Stakeholder context</div><ul>
+      <li><b>Appointing party side, assumed:</b> MTRCL Projects, Operations/Facilities, Safety &amp; Compliance and Information Management, plus the confirmed property or letting entity where applicable.</li>
+      <li><b>Supply chain:</b> lead design consultancy, main contractor, E&amp;M subcontractors and specialist track, traction-power and signalling packages.</li>
+      <li><b>External and assurance:</b> other works promoters, EMSD and the fire authority within their statutory roles; independent safety assessor, safety auditor and hazard-log reviewer only as appointed and defined in the project assurance plan.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><div class="num">2</div><h2>Information diagnosis</h2><div class="note">Existing practices &middot; problems &middot; decision needs &middot; intended uses &middot; IT ecosystem</div></div>
+  <table class="diag">
+    <tr><td>Existing practice<span>baseline assumptions to confirm</span></td><td>Discipline standards and a drawing naming convention are assumed to exist. They are not disqualified from tender merely because they are internal: the appointing party can reference them once authorised, version-controlled and provided to bidders. Models, drawings, schedules and O&amp;M manuals may be submitted through a project document system, with asset data maintained separately in CMMS. A statutory operational-risk assessment framework applies to railway works, while field verification at handover is assumed here to rely substantially on visual review and a spreadsheet checklist; the actual process requires client confirmation.</td></tr>
+    <tr><td>Pain points<span>failure pattern and evidence</span></td><td><b>Submitted is not accepted, and accepted is not usable.</b> Assumed symptoms include sharing before checking, ambiguous current revisions, model/drawing mismatch, empty attributes, CMMS re-keying and unrecorded interface ownership. The Hung Hom inquiry concerns works mainly in 2015&ndash;2016, publicly examined in 2018: it found up to about 2&ndash;3% of threaded reinforcement had been cut, unapproved changes to the EWL slab and east diaphragm wall, and defective lapped-bar-to-coupler connections; separately, unauthorised changes created openings for temporary vehicle access. It did not find that the station-box integrity was threatened. The lesson is failure of management, inspection, NCR/RISC, contemporaneous records and site supervision &mdash; not proof that a digital information system failed.</td></tr>
+    <tr><td>Decision needs<span>who must decide what, when</span></td><td><b>Design:</b> is the scheme clear of operating equipment and constructable within confirmed possessions? <b>Coordination:</b> is residual interface risk acceptable for the next stage? <b>Construction:</b> does the installation match approval, and is every deviation owned and closed? <b>Handover:</b> can Operations register, isolate and respond using the accepted record? <b>Configuration:</b> may this change enter the live baseline, and who has authority to approve it?</td></tr>
+    <tr><td>Intended information uses<span>what the deliverable is for</span></td><td>Project safety-assurance evidence &middot; clash and clearance resolution before site freeze &middot; possession and staging planning &middot; asset registration and maintenance-plan setup &middot; emergency and isolation procedures &middot; contractual acceptance and payment &middot; later condition and failure analytics. Each use fixes a different granularity, so one uniform model depth would be wrong.</td></tr>
+    <tr><td>IT ecosystem<span>systems to confirm and join</span></td><td>Proposed project CDE &middot; BIM authoring tools and a federated coordination model &middot; asset register/CMMS as the receiving system &middot; BMS and SCADA for live plant &middot; survey and reality capture for existing conditions. <b>The assumed binding constraint is the receiving system:</b> field design and identifiers must suit the confirmed CMMS and operational workflow, not only the modelling tool.</td></tr>
+  </table>
+</section>
+
+<section>
+  <div class="sh"><div class="num">3</div><h2>Information requirements and deliverables</h2><div class="note">Task 1 &mdash; each requirement is written to be testable, with the reason it was selected</div></div>
+  <table class="requirements">
+    <thead><tr>
+      <th style="width:36px">ID</th>
+      <th style="width:404px">Requirement &mdash; at what milestone, who provides what, in which form</th>
+      <th style="width:104px">Type &amp; milestone</th>
+      <th style="width:78px">Level of information need</th>
+      <th style="width:404px">Decision served, and why this and not more</th>
+      <th style="width:430px">Acceptance &mdash; rule &middot; check &middot; evidence</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="idc">IR-01</td>
+        <td><b>Interface clearance envelope register.</b> At the coordination gate the lead appointed party shall provide, for every new or modified element within the <b>project screening threshold of 900&nbsp;mm</b> of live track, traction power or signalling, its coordinated position, reference faces, dynamic envelope, applicable system-specific criterion and residual clearance margin, in the federated model and a signed schedule. The client shall issue numeric tolerances and the priority-1 definition in the EIR before the gate; 900&nbsp;mm is a project assumption, not a statutory clearance.</td>
+        <td><span class="tag ac">PIR</span><span class="tag">EIR</span><br>Client &rarr; lead appointed party<br>Coordination gate</td>
+        <td><b>G</b> coordinated<br><b>A</b> zone, criterion, margin, owner<br><b>D</b> clearance schedule</td>
+        <td>Decides whether design may pass the site-freeze gate. Geometry is needed because the decision is spatial; existing component internals are not. Separate criteria are needed for track, power and signalling because one generic clearance cannot represent all operating risks.</td>
+        <td>Rule: zero unresolved priority-1 clashes against issued numeric criteria &middot; Check: automated clash test plus competent review of dynamic envelopes &middot; Evidence: signed clearance schedule; every residual clash has a named accepting authority, rationale and review date</td></tr>
+      <tr><td class="idc">IR-02</td>
+        <td><b>Possession-linked 4D staging model.</b> At tender, each prospective tenderer shall provide an indicative 4D programme using the client&rsquo;s assumed window types and capacity. After appointment, the contractor shall replace it with a detailed 4D model for each confirmed possession, showing setup, access, isolation, work, testing, clearance, handback, contingency and live-service interfaces. Unconfirmed windows shall remain assumptions, not be presented as real possessions.</td>
+        <td><span class="tag ac">PIR</span><span class="tag">EIR</span><br>Client &rarr; tenderer, then contractor<br>Tender &rarr; stage approval</td>
+        <td><b>G</b> zone volumes<br><b>A</b> dates, duration, access, status<br><b>D</b> staging and handback plans</td>
+        <td>Tests whether the work is buildable within available non-service time. Indicative tender evidence and detailed post-appointment planning serve different decisions; no unsupported annual possession count is assumed. A programme simulation is more useful here than a rich product model.</td>
+        <td>Rule: each package fits a confirmed window or has an approved exception; all live-service and handback interfaces are represented &middot; Check: 4D simulation and Operations review &middot; Evidence: versioned programme, exception closures and signed stage approval</td></tr>
+      <tr><td class="idc">IR-03</td>
+        <td><b>Maintainable-unit identity and responsibility set.</b> At each model issue the client shall issue the AIR/PIR and the appointed party shall implement the appointment EIR using the client-supplied information standard. For every maintainable asset it shall record functional location, asset class, equipment-instance ID, BMS/control-point ID where relevant, and relationships to landlord, manager, occupier, maintainer, duty holder, information owner and custodian. The standard shall define the identifier pattern, uniqueness scope and replacement rules.</td>
+        <td><span class="tag ac">PIR</span><span class="tag">AIR</span><span class="tag">EIR</span><br>Client &rarr; appointed party<br>Design &rarr; handover</td>
+        <td><b>G</b> location only<br><b>A</b> IDs, roles, duty relationships<br><b>D</b> standard and exception references</td>
+        <td>Identity links inspection, defect history, work orders and analytics. An owner flag cannot represent multiple operational and contractual roles; explicit relationships can. Requiring them from design avoids retrospective invention on site.</td>
+        <td>Rule: every maintainable item has a functional location, asset class and unique instance ID; responsibility relationships are explicit &middot; Check: completeness, duplicate and pattern tests against the issued standard &middot; Evidence: validation report and closed exception register</td></tr>
+      <tr><td class="idc">IR-04</td>
+        <td><b>Emergency and isolation information pack.</b> At commissioning, handover and after any configuration change, safety test or periodic review, the contractor and Operations shall provide a controlled offline pack for each new or relocated system: isolation location and method, access route, panel/circuit, responsible operating team, version, review date and device compatibility. The AIR shall define change triggers, review interval, search scope, sync deadline, status-verification method and write-back rule. The pack is an aid, not live plant status or authority to act: trained authorised personnel must follow approved procedures, verify reliable live status where required and use the defined safe fallback if status cannot be confirmed.</td>
+        <td><span class="tag ac">PIR</span><span class="tag">AIR</span><span class="tag">EIR</span><br>Client &rarr; contractor and Operations<br>Commissioning &rarr; operation</td>
+        <td><b>G</b> reference views<br><b>A</b> ID, criticality, role, version<br><b>D</b> checklist, photos</td>
+        <td>Supports the decision to keep an area open or close it, and safe action by a duty officer at night. A controlled, current offline extract is more usable under pressure than a full federated model.</td>
+        <td>Rule: current approved pack is searchable offline on issued devices, updated by defined triggers and used only under the approved status-verification and safe-fallback procedure &middot; Check: offline user test, stale-version challenge and configuration reconciliation &middot; Evidence: test record, version/review log, procedure reference and de-duplicated sync-back record</td></tr>
+      <tr><td class="idc">IR-05</td>
+        <td><b>Declared-uncertainty as-built record.</b> The contractor shall classify in-scope concealed and pre-existing elements as scan-accessible, inaccessible, inferred or safety-critical. It shall provide reality capture where proportionate and an uncertainty register stating method, confidence, tolerance and sample rate. Safety-critical concealed structure, clearance and tie-in conditions shall follow an approved verification exception even where detailed geometry is otherwise excluded.</td>
+        <td><span class="tag ac">PIR</span><span class="tag">EIR</span><span class="tag">AIR</span><br>Client &rarr; contractor<br>Construction &rarr; handover</td>
+        <td><b>G</b> surveyed or declared<br><b>A</b> class, method, confidence, tolerance<br><b>D</b> point cloud, scan and test records</td>
+        <td>Brownfield work makes false precision a risk. Communicating doubt is better than an assumed dimension, but the exclusion for inaccessible geometry cannot remove verification of safety-critical conditions.</td>
+        <td>Rule: every in-scope concealed element has an observability class, method and confidence; safety-critical exceptions have approved evidence &middot; Check: sample re-measurement and competent review of the uncertainty register &middot; Evidence: validation report and closed exceptions at the model gate</td></tr>
+      <tr><td class="idc">IR-06</td>
+        <td><b>Warranty, test and certification linkage.</b> Before handover the contractor shall populate six fields for each applicable asset: <b>asset ID, installation date, manufacturer, model, serial number and warranty expiry</b>, plus resolved links to test, commissioning, statutory and O&amp;M records. Mandatory and N/A rules shall be defined by asset class; defects-liability and warranty periods shall follow the actual contract and manufacturer terms.</td>
+        <td><span class="tag ac">PIR</span><span class="tag">AIR</span><span class="tag">EIR</span><br>Client &rarr; contractor<br>Handover</td>
+        <td><b>G</b> none new<br><b>A</b> 6 fields, applicability<br><b>D</b> certificates, manuals</td>
+        <td>The course opening case shows the claim risk created when warranty data is missing. These fields support recovery and maintenance; they do not justify inventing a universal defects period or using a classroom example as evidence of MTR loss.</td>
+        <td>Rule: fields are complete or justified N/A by asset class &middot; Check: installation/commissioning dates are not future, warranty expiry is later where applicable, links resolve and applicable statutory/test records are closed &middot; Evidence: validation and link report, commissioning and hazard-closure references and required statutory confirmation; any payment hold must be an express contract term</td></tr>
+      <tr><td class="idc">IR-07</td>
+        <td><b>Configuration change and deviation register.</b> From the pre-design baseline through design freeze, construction, emergency site change, handover and operation, every deviation from approved information shall record cause, safety/change class, temporary or permanent status, approving authority, affected asset/space, resulting model and drawing revisions, related NCR/RISC reference and closure evidence. No deviation shall be implemented until competent design and safety approval and any required client or regulatory consent are recorded. The AIR/PIR shall define approval routes, including emergency make-safe, immediate notification and formal review before further work; the EIR shall bind each appointed party.</td>
+        <td><span class="tag ac">PIR</span><span class="tag">AIR</span><span class="tag">EIR</span><br>Client &rarr; all appointed parties<br>Baseline &rarr; operation</td>
+        <td><b>G</b> where changed<br><b>A</b> class, approver, closure<br><b>D</b> approval and inspection records</td>
+        <td>Configuration control distinguishes station information management from ordinary document control: an unrecorded change can become an invisible operational hazard. Starting only at design freeze would omit early and emergency changes.</td>
+        <td>Rule: one traceable row per deviation, with the implementation hold point, approvals and closure evidence recorded &middot; Check: model/drawing/register reconciliation, safety-change sampling and a test that unapproved work cannot pass the release gate &middot; Evidence: signed change log, consent references and emergency-route records; repeat-rejection count is only a process indicator, not proof of closure</td></tr>
+      <tr><td class="idc">IR-08</td>
+        <td><b>CMMS-ready transfer set.</b> At each phase handover the appointed party shall deliver asset data in the client-confirmed receiving schema, with controlled values, units, parent-child rules and exchange format. Functional locations and asset classes persist, but replacement equipment receives a new instance ID linked to predecessor and successor. Before production ingestion, the parties shall agree sample size, mapping version, error threshold and sign-off for a sandbox CMMS test.</td>
+        <td><span class="tag ac">PIR</span><span class="tag">AIR</span><span class="tag">EIR</span><br>Client &rarr; appointed party<br>Phase handover</td>
+        <td><b>G</b> simplified<br><b>A</b> full register and relationships<br><b>D</b> linked only</td>
+        <td>Usability depends on the receiving workflow. A checklist-complete dataset that cannot be ingested only relocates cost to technicians; agreeing the mapping before modelling avoids that failure and preserves replacement history.</td>
+        <td>Rule: schema and mapping version conform, controlled fields are valid, and replacement lineage is complete &middot; Check: automated validation plus sandbox ingestion against the agreed error threshold &middot; Evidence: conformance report, ingestion log and Operations sign-off</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><b>Explicit exclusion.</b> Detailed geometry of inaccessible ground, structure behind linings and non-maintained finishes is <b>not normally required</b>; identity and location usually suffice. The exclusion does not apply to safety-critical concealed structure, clearance, tie-ins or as-built conditions where the risk assessment requires approved verification. Over-modelling increases cost, maintenance burden and security exposure; LOIN is a reasoned minimum, not a blanket exemption from evidence.</div>
+</section>
+
+<section>
+  <div class="sh"><div class="num">4</div><h2>Collaborative delivery and assurance</h2><div class="note">Task 2 &mdash; production, exchange, review, authorization, acceptance, responsibility, assurance</div></div>
+  <div class="pipe">
+    <div class="node"><div class="nt">WIP</div><div class="nd">Each task team works in its own workspace and retains responsibility. Other teams cannot rely on work in progress as if it were approved.</div></div>
+    <div class="gate"><div class="ga">&#8594;</div><div class="gt">Check &middot; Review &middot; Approve</div><div class="gd">originating task team</div></div>
+    <div class="node"><div class="nt">Shared</div><div class="nd">Controlled, normally read-only space for reference, coordination and advance review. Permitted use and access are recorded; rejected or revised information returns to WIP.</div></div>
+    <div class="gate"><div class="ga">&#8594;</div><div class="gt">Lead review &middot; Client authorise</div><div class="gd">lead appointed party &rarr; appointing party</div></div>
+    <div class="node"><div class="nt">Published</div><div class="nd">Authorised by the appointing party for a stated use. Deliverables may later be accepted at a named gate; publication and acceptance remain separate records.</div></div>
+    <div class="gate"><div class="ga">&#8644;</div><div class="gt">Cross-process journal</div><div class="gd">all states &middot; records manager</div></div>
+    <div class="node"><div class="nt">Archive</div><div class="nd"><b>The fourth CDE state for immutable audit and retention, not an active production workspace or merely the end of Published.</b> The journal records every transition, version, review, release and acceptance across WIP, Shared and Published, supporting audit, close-out and retention.</div></div>
+  </div>
+  <div class="cols c2">
+    <div class="blk"><h3>Responsibility allocation</h3>
+      <table class="raci raci-station">
+        <thead><tr><th>Activity</th><th>Task team</th><th>Lead appointed party</th><th>Client information manager</th><th>Operations / FM</th></tr></thead>
+        <tbody>
+          <tr><td>Produce information</td><td><b>Responsible</b></td><td><b>Accountable</b></td><td>Consult</td><td>Consult</td></tr>
+          <tr><td>Check accuracy &amp; completeness</td><td><b>Responsible</b></td><td><b>Accountable</b></td><td>Consult</td><td>Consult</td></tr>
+          <tr><td>Review against standards</td><td>Support</td><td><b>Responsible</b></td><td><b>Accountable</b></td><td>Consult</td></tr>
+          <tr><td>Approve entry to Shared</td><td><b>Accountable / Responsible</b></td><td>Consult</td><td>Inform</td><td>Inform</td></tr>
+          <tr><td>Review and authorise submission</td><td>Inform</td><td><b>Accountable / Responsible</b></td><td>Consult</td><td>Inform</td></tr>
+          <tr><td>Authorise release to Published</td><td>Inform</td><td><b>Responsible</b></td><td><b>Accountable</b></td><td>Consult</td></tr>
+          <tr><td>Accept / reject at gate</td><td>Consult</td><td><b>Responsible</b></td><td>Consult</td><td><b>Accountable</b></td></tr>
+          <tr><td>Ingest into asset record</td><td>Inform</td><td>Consult</td><td>Consult</td><td><b>Accountable / Responsible</b></td></tr>
+          <tr><td>Configure CDE and permissions</td><td>Consult</td><td>Consult</td><td><b>Accountable / Responsible</b></td><td>Consult</td></tr>
+          <tr><td>Authorise operational change</td><td>Consult</td><td>Consult</td><td>Inform</td><td><b>Accountable / Responsible</b></td></tr>
+        </tbody>
+      </table>
+      <div class="callout" style="margin-top:11px">Lead-appointed-party review is not client authorisation to Published; authorisation is not acceptance, and acceptance is not CMMS ingestion. The matrix is a proposal: the project execution plan must confirm who acts for the appointing party, who accepts each deliverable, and who authorises operational change. If the client information manager holds acceptance authority, the matrix must be adjusted before issue.</div>
+    </div>
+    <div class="blk"><h3>Assurance arrangements</h3>
+      <ul>
+        <li><b>Required reviews at each gate.</b> The task team checks and approves release to Shared; the lead appointed party reviews deliverables against the EIR, acceptance criteria and LOIN; the appointing party then reviews against the same EIR, acceptance criteria and LOIN and authorises release to Published. Contractual acceptance is a separate decision.</li>
+        <li><b>Controlled submission and asset-specific assurance.</b> Authorised channel &rarr; syntax, naming, schema and metadata audit &rarr; spatial and interface review against the agreed acceptance view &rarr; responsible asset or information-owner sign-off. Configuration control, safety-relevant interfaces and emergency-response evidence require named reviewer accountability.</li>
+        <li><b>Automated checking where volume makes manual review hollow:</b> naming, mandatory attributes, duplicates, controlled values, link resolution, identifier patterns and replacement-lineage checks run before submission.</li>
+        <li><b>Risk-based competent human review on top:</b> safety-critical and operationally significant systems are reviewed in full; remaining information receives agreed sampling and rule checks. Automation never replaces technical, safety or fire/egress judgement.</li>
+        <li><b>State and status are different.</b> CDE states are WIP, Shared, Published and Archive; Archive also provides the cross-process journal. Suitability and permitted use are separate project codes to be agreed with the client, not assumed MTR or UK National Annex codes.</li>
+        <li><b>Rejection log as a governance instrument:</b> category, rule, owner, due date, closure evidence and repeat-rejection count, with feedback into clearer requirements.</li>
+        <li><b>Commercial control only where contracted.</b> Payment may be tied to verified information gates if the appointment says so; the card does not assume that mechanism already exists.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><div class="num">5</div><h2>Information continuity and usability</h2><div class="note">Task 3 &mdash; checking, transfer, transformation, integration, updating, maintenance across the three stages</div></div>
+  <table class="continuity">
+    <thead><tr><th style="width:150px">Mechanism</th><th style="width:530px">How it is operated between design, construction and handover</th><th style="width:470px">Failure it prevents on this asset</th><th style="width:286px">Evidence that it worked</th></tr></thead>
+    <tbody>
+      <tr><td><b>Checking</b></td><td>Requirement items carry a rule, a check and defined acceptance evidence from the first model issue, not only at handover. Phased delivery tables state what must be verifiable at each stage.</td><td>Defects found after the ceiling is closed, when correction means demolition rather than a field change.</td><td>Validation and conformance reports per issue; exception register.</td></tr>
+      <tr><td><b>Transfer</b></td><td>One governed CDE retains the audit lineage of project information. Handover changes status, custody, stewardship and permitted use on the controlled container; legal ownership changes only by agreement. The client-confirmed CMMS or asset register is the operational system of record and receives a mapped exchange, not an assumed re-upload of the same container.</td><td>Information spread across project and asset systems with no route between them, or an assumption that handover automatically transfers ownership.</td><td>Transmittal and revision log; CDE container lineage; exchange/mapping and rights/stewardship references.</td></tr>
+      <tr><td><b>Transformation</b></td><td>The project model is <b>filtered</b>, not copied: geometry is simplified to bounding and location, attributes become the asset register, documents become linked records. Only verified information authorised for the operational use crosses through the controlled PIM-to-AIM/CMMS exchange; contractual acceptance and CMMS ingestion remain separately evidenced.</td><td>An operationally unusable archive of construction models that FM cannot search, and a CMMS populated by manual re-entry.</td><td>Field-by-field mapping table signed off by Operations before modelling begins; reconciliation and ingestion log.</td></tr>
+      <tr><td><b>Integration</b></td><td>Functional locations, asset instances, BMS/control points, isolation schedules and certificates are linked through explicit relationships rather than forced into one GUID. Where the station abuts let premises, ownership, management and duty relationships are recorded, not inferred from location.</td><td>Technicians unable to tell which party is responsible, replacement equipment inheriting the wrong history, or duplicated records maintained independently.</td><td>Relationship and reconciliation report aligning model, CMMS and control-point references; sampled site check.</td></tr>
+      <tr><td><b>Updating</b></td><td>A closed loop: field change logged on a mobile form in the CDE &rarr; synced &rarr; validated &rarr; written back to the master record, with one field, one approver and one update route. Spatial and network geometry change only when the physical topology changes.</td><td>The record drifting from reality within months, after which no one trusts or consults it.</td><td>Revision history with named approver and date; periodic spot check against site.</td></tr>
+      <tr><td><b>Maintenance</b></td><td>Functional location and asset class persist; replacement equipment receives a new instance ID linked to predecessor and successor. The governed register, open exports and data dictionary remain readable across software change, with migration and restoration tests scheduled against service life rather than an assumed licence lifetime.</td><td>Vendor lock-in, unreadable archives, or replacement equipment incorrectly inheriting the identity, condition and warranty history of the old instance.</td><td>Successful restore and migration tests; readable open export; data dictionary; replacement-history report.</td></tr>
+    </tbody>
+  </table>
+  <div class="cols c2" style="margin-top:16px">
+    <div class="blk"><h3>The usability test the record must pass</h3>
+      <ul>
+        <li><b>Find</b> &mdash; a defined user group locates the correct asset and matches model and physical tags within two minutes and three navigation steps.</li>
+        <li><b>Act</b> &mdash; the user raises the work order or retrieves the isolation procedure without re-keying identity data.</li>
+        <li><b>Prove</b> &mdash; manual, test certificate and warranty are retrieved in one query from the asset record.</li>
+        <li><b>Update</b> &mdash; a completed change returns through the controlled route and closes within the agreed service level, with approver and revision traceable.</li>
+      </ul>
+      <div class="callout" style="margin-top:9px"><b>Approved is not usable.</b> The four tests become acceptance evidence only when the user group, sample size, task time, retrieval steps and pass threshold are recorded in the execution plan.</div>
+    </div>
+    <div class="blk"><h3>Continuity risks specific to this asset</h3>
+      <ul>
+        <li><b>Phased opening breaks the single handover event.</b> Information must be acceptable in slices, so the delivery schedule, not the project end date, sets the acceptance points.</li>
+        <li><b>Multiple roles inside one station box.</b> Railway operations, property, letting, maintenance and information custody may sit with different entities or teams; responsibility relationships must therefore be explicit from design, not reduced to a single ownership flag.</li>
+        <li><b>Field knowledge outlives the model.</b> Where an inspector can only reach a component during a possession, the process itself &mdash; trained inspector, standard form, asset codes &mdash; has to be specified as part of the information system, or the data will not be regenerated after handover.</li>
+        <li><b>Emergency response is the strictest user.</b> Critical procedures must be available offline, but the pack does not prove current isolation or plant status and does not authorise action. Revision checks, trained authorised personnel, reliable live status where needed and a defined safe fallback are mandatory.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section style="border-bottom:none">
+  <div class="sh"><div class="num">6</div><h2>Evaluation and justification</h2><div class="note">Task 4 &mdash; why this approach suits this particular client</div></div>
+  <div class="cols c3">
+    <div class="blk"><h3>Expected value</h3><ul>
+      <li>Fewer unplanned interruptions, because condition, criticality and isolation information exist at the moment of decision.</li>
+      <li>Less abortive work: interface risk resolves on the model before the site is opened.</li>
+      <li>Warranty and defect exposure recovered &mdash; the linked attributes are exactly the ones that generate claims.</li>
+      <li>Handover effort falls sharply once identity and schema are fixed early, replacing months of walking the station to re-collect data.</li>
+      <li>A defensible audit trail for safety and statutory review, which is the value a railway operator cannot buy any other way.</li>
+      <li>The same record becomes computable, so later condition and failure analytics are an extension rather than a new data-collection project.</li>
+    </ul></div>
+    <div class="blk"><h3>Practical feasibility</h3><ul>
+      <li><b>Builds on confirmed capability.</b> Public sources show that MTR procures CADD/BIM services. The project must still obtain and confirm the applicable internal standards, coding structure, receiving schema and current systems before promising alignment.</li>
+      <li><b>Early effort is targeted.</b> Schema mapping, requirement drafting and CDE configuration occur before modelling and are expected to cost less than retrospective correction; a pilot should verify that estimate.</li>
+      <li><b>Proportionate for an experienced supply chain.</b> The set relies on established coordination, survey, configuration and asset-data practices, but each deliverable still needs project-specific methods and acceptance criteria.</li>
+      <li><b>Sequenced realistically.</b> Phased delivery tables avoid demanding final equipment data during design, a common source of non-compliance.</li>
+      <li><b>Enforceable only when incorporated.</b> Requirements bind parties through the appointment, lease or other governing agreement and any expressly defined gates or payment mechanism; compliance is not voluntary merely because this card proposes it.</li>
+    </ul></div>
+    <div class="blk"><h3>Assumptions &amp; limitations</h3><ul>
+      <li><b>Verified public facts:</b> MTRCL is listed; Cap. 556 section 4 provides the railway franchise; Central is served by the Island and Tsuen Wan lines and connects to Hong Kong Station for Tung Chung and Airport Express; Disneyland Resort transfer is at Sunny Bay.</li>
+      <li><b>Verified general framework:</b> EMSD regulates railway safety and new or modified railway works follow safety-assessment processes. The specific assessor, auditor, reviewer and fire-authority roles must come from the project assurance plan.</li>
+      <li><b>Verified evidence and capability:</b> MTR procures CADD/BIM services. The Hung Hom inquiry concerned works mainly in 2015&ndash;2016, found limited reinforcement cutting and unapproved changes, and emphasised management, inspection and record failures rather than a digital-system cause.</li>
+      <li><b>Not publicly verified:</b> the Central letting chain, possession frequency, internal standard titles and versions, 100-year design life, underground-record reliability, CMMS schema, current handover practice and project-specific safety roles.</li>
+      <li><b>Project assumptions:</b> overnight possessions, phased opening, a client-provided CDE before tender, system-specific clearances and the proposed responsibility matrix. Each requires confirmation in project documents.</li>
+      <li><b>Limitation:</b> a CDE manages information but does not control time, cost or scope, and cannot by itself prevent late submissions, lengthy reviews or delayed decisions.</li>
+      <li><b>Limitation:</b> formal workflow can be bypassed by informal sharing; the control is cultural as much as technical.</li>
+      <li><b>Limitation:</b> requirement lists grow with organisational concerns, so this set is proportionate to the selected scope and must be revisited per appointment.</li>
+      <li><b>Limitation:</b> continuous administration has a real cost; without a named owner the record degrades regardless of handover quality.</li>
+    </ul></div>
+  </div>
+  <div class="chips">
+    <div class="chip"><div class="ct">Commercial &amp; contractual</div><div class="cd">The requirement specifies and the execution plan proposes how. AIR/PIR/EIR content becomes binding only when incorporated into the relevant appointment, lease or agreement. Model-versus-drawing precedence, level boundaries, acceptance authority and any payment gates must be fixed before work begins.</div></div>
+    <div class="chip"><div class="ct">Stakeholder capability</div><div class="cd">Specialist-package experience, team size and informal knowledge are hypotheses to validate through pre-appointment capability and capacity assessment. The proposed emphasis on identity and link discipline, plus costed training and mobilisation support, must then be adapted to the teams actually appointed.</div></div>
+    <div class="chip"><div class="ct">Information burden &amp; cost</div><div class="cd">Burden is reduced by asking for attributes rather than geometry, by phased delivery, and by automated checks that let teams correct before submission. The exclusion statement is the visible instrument of proportionality.</div></div>
+    <div class="chip"><div class="ct">Interoperability</div><div class="cd">Open, vendor-neutral exchange alongside the native editable format protects the record from single-supplier dependence and lets the receiving system drive the schema. Native files remain the working copy; the open export is the durable one.</div></div>
+    <div class="chip"><div class="ct">Security &amp; access</div><div class="cd">Security triage classifies station layout, utility routing and critical-system information before sharing. An information/security protocol shall name the classification authority and control least privilege, external and offline export approval, revocation, retention/legal holds, audit, cyber-incident handling and recovery. Where personal data is involved, PDPO purpose limitation, lawful basis, minimisation, access, retention/deletion and incident handling apply independently of CDE state.</div></div>
+    <div class="chip"><div class="ct">Wider organisational reuse</div><div class="cd">The requirement pattern, acceptance rules and responsibility logic can be reused across stations after validation. Geometry criteria, possession assumptions, receiving schemas, operational roles and legal ownership boundaries remain project-specific.</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft">Where this card earns credit</div>
+  <div class="wmap">
+    <div class="w"><div class="wp">25%</div><div class="wl">Information requirements &amp; deliverables &mdash; sections 2 and 3, including the explicit exclusions</div></div>
+    <div class="w"><div class="wp">25%</div><div class="wl">Collaborative delivery &amp; assurance &mdash; section 4, CDE states, responsibility matrix, gates</div></div>
+    <div class="w"><div class="wp">20%</div><div class="wl">Continuity &amp; usability &mdash; section 5, six mechanisms and the four-part usability test</div></div>
+    <div class="w"><div class="wp">15%</div><div class="wl">Evaluation &amp; justification &mdash; section 6, value, feasibility, assumptions, limits</div></div>
+    <div class="w"><div class="wp">15%</div><div class="wl">Communication &mdash; report, supporting material and executive video of maximum three minutes</div></div>
+  </div>
+  <div class="fnote"><b>Order of work.</b> Business objective &rarr; decision &rarr; information question &rarr; requirement &rarr; produce and verify &rarr; review and accept &rarr; use &rarr; maintain and feed back. Every requirement is traceable to a named decision; nothing starts from a model, platform or standard. BIM, the CDE and analytics enter as carriers chosen for identified needs. <b>Assessment note:</b> the five weights allocate the 60% coursework component, not the whole course. <b>Submission naming:</b> Group 2 &ndash; Report &middot; Group 2 &ndash; Video &middot; Group 2 &ndash; [Student Name] &ndash; Statement &middot; Group 2 &ndash; [Student Name] &ndash; Peer Assessment. Interim: no more than two A4 pages; the formal brief states 23:39 on 29 November 2026, while a course slide shows 23:59, so follow the final Moodle/course notice. Final: 23:59 on 13 December 2026 via Moodle. Video: MP4, maximum three minutes, maximum 500 MB, with voice-over.</div>
+</footer>
+</div>
+<script>
+(function () {
+  if (new URLSearchParams(window.location.search).has("a1")) {
+    document.body.classList.add("a1");
+  }
+})();
+
+</script>
+</body></html>

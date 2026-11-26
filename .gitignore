@@ -1,0 +1,8 @@
+.tmp/
+.edgeprofile/
+.shot-*.html
+.zh-card*.html
+__pycache__/
+card.css
+fit.js
+render.py

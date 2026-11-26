@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --accent:#7a7a7a; --ink:#16191d; --ink2:#414a54; --ink3:#6b7683;
+  --line:#d8dde3; --bg:#ffffff; --soft:#f4f6f8; --softer:#fafbfc;
+  --k:1.45; --pw:3508px; --ph:4967px;
+  --fs-micro:10.5px; --fs-small:11.5px; --fs-meta:12px; --fs-body:13.2px;
+  --fs-table:12.7px; --fs-h3:14.5px; --fs-h2:22.5px; --fs-h1:39px; --fs-lead:16.5px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#e9ecef}
+body{
+  font-family:"Segoe UI","Microsoft YaHei","PingFang HK","Noto Sans SC","Noto Sans HK","Helvetica Neue",Arial,sans-serif;
+  background:#e9ecef;color:var(--ink);line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+body:not(.a1){
+  --fs-micro:12px; --fs-small:13px; --fs-meta:13px;
+  --fs-body:clamp(14px,1vw,17px); --fs-table:clamp(14px,.95vw,17px);
+  --fs-h3:clamp(17px,1.25vw,21px); --fs-h2:clamp(24px,1.9vw,34px);
+  --fs-h1:clamp(32px,3.2vw,58px); --fs-lead:clamp(16px,1.25vw,21px);
+}
+.card{
+  width:min(1800px,calc(100% - 24px));min-height:calc(100vh - 24px);
+  background:var(--bg);position:relative;overflow:hidden;display:flex;
+  flex-direction:column;align-items:stretch;margin:12px auto;
+  box-shadow:0 4px 24px rgba(22,25,29,.08);
+}
+body.a1{width:var(--pw);background:#fff}
+body.a1 .card{
+  width:calc(var(--pw) / var(--k));zoom:var(--k);min-height:var(--ph);
+  max-width:none;margin:0;box-shadow:none;
+}
+.pad{padding:0 46px}
+h1,.h1sub,.q,.blk,td,th,.chip,.node,.gate,footer{overflow-wrap:anywhere}
+
+/* ---------- header ---------- */
+header{border-bottom:3px solid var(--accent);padding:34px 46px 26px}
+.eyebrow{font-size:var(--fs-micro);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:var(--fs-h1);line-height:1.14;font-weight:700;letter-spacing:-.015em;margin:11px 0 8px;max-width:1330px}
+.h1sub{font-size:var(--fs-lead);color:var(--ink2);line-height:1.5;max-width:1420px}
+.h1sub b{color:var(--ink);font-weight:600}
+.metarow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:19px;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.metabox{padding:10px 14px;border-right:1px solid var(--line);background:var(--softer)}
+.metabox:last-child{border-right:none}
+.metabox .k{font-size:var(--fs-micro);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);font-weight:700}
+.metabox .v{font-size:var(--fs-small);color:var(--ink);font-weight:600;margin-top:3px;line-height:1.4}
+.fit{background:var(--accent);color:#fff}
+.fit .k{color:rgba(255,255,255,.78)}
+.fit .v{color:#fff}
+body:not(.a1) .pgnum{position:static;text-align:right;margin:14px 20px 0;font-size:var(--fs-micro)}
+.pgnum{position:absolute;right:46px;top:36px;font-size:var(--fs-meta);color:var(--ink3);letter-spacing:.1em;text-transform:uppercase}
+
+/* ---------- stage rail ---------- */
+.rail{display:flex;align-items:center;gap:0;padding:18px 46px;background:var(--soft);border-bottom:1px solid var(--line)}
+.stg{flex:1;padding:11px 15px;border-left:4px solid var(--accent);background:#fff;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.stg .t{font-size:var(--fs-small);font-weight:700;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+.stg .d{font-size:var(--fs-micro);color:var(--ink2);margin-top:3px;line-height:1.45}
+.arrow{width:34px;text-align:center;color:var(--ink3);font-size:17px;flex:none}
+
+/* ---------- sections ---------- */
+section{padding:26px 46px 24px;border-bottom:1px solid var(--line)}
+.sh{display:flex;align-items:baseline;gap:13px;margin-bottom:15px;flex-wrap:wrap}
+.sh .num{font-size:var(--fs-meta);font-weight:800;color:#fff;background:var(--accent);width:26px;height:26px;border-radius:2px;display:flex;align-items:center;justify-content:center;flex:none;transform:translateY(3px)}
+.sh h2{font-size:var(--fs-h2);font-weight:700;letter-spacing:-.01em}
+.sh .note{font-size:var(--fs-small);color:var(--ink3);font-style:italic;margin-left:4px}
+
+/* ---------- context quadrants ---------- */
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.q{padding:13px 17px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.q:nth-child(2n){border-right:none}
+.q:nth-last-child(-n+2){border-bottom:none}
+.q .qt{font-size:var(--fs-micro);letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--accent);margin-bottom:7px}
+.q ul{list-style:none}
+.q li{font-size:var(--fs-body);line-height:1.5;color:var(--ink2);padding-left:13px;position:relative;margin-bottom:5px}
+.q li:before{content:"";position:absolute;left:0;top:.65em;width:5px;height:5px;background:var(--accent);border-radius:50%;opacity:.55}
+.q li b{color:var(--ink);font-weight:600}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-size:var(--fs-table)}
+th{background:var(--accent);color:#fff;text-align:left;padding:8px 10px;font-size:var(--fs-micro);letter-spacing:.075em;text-transform:uppercase;font-weight:700;line-height:1.3}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2);line-height:1.48}
+tr:nth-child(even) td{background:var(--softer)}
+td b,td strong{color:var(--ink);font-weight:650}
+td .lbl{display:block;font-size:var(--fs-micro);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:700;margin-bottom:2px}
+.idc{font-weight:800;color:var(--accent);font-size:var(--fs-small);white-space:nowrap}
+.tag{display:inline-block;font-size:var(--fs-micro);font-weight:700;padding:1.5px 5px;border-radius:2px;background:var(--soft);color:var(--ink2);border:1px solid var(--line);margin:0 2px 2px 0;white-space:nowrap}
+.tag.ac{background:var(--accent);color:#fff;border-color:var(--accent)}
+.diag td:first-child{width:150px;font-weight:700;color:var(--ink);font-size:var(--fs-table);background:#fff}
+.diag tr:nth-child(even) td:first-child{background:#fff}
+.diag td:first-child span{display:block;font-size:var(--fs-micro);font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+
+/* ---------- callouts ---------- */
+.callout{border-left:4px solid var(--accent);background:var(--soft);padding:11px 15px;font-size:var(--fs-body);color:var(--ink2);line-height:1.5;margin-top:13px;border-radius:0 3px 3px 0}
+.callout b{color:var(--ink)}
+.quote{font-style:italic}
+
+/* ---------- CDE pipeline ---------- */
+.pipe{display:flex;align-items:stretch;gap:0;margin-bottom:14px}
+.node{flex:1;border:1px solid var(--line);border-top:3px solid var(--accent);padding:9px 11px;background:#fff;border-radius:2px}
+.node .nt{font-size:var(--fs-small);font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.node .nd{font-size:var(--fs-micro);color:var(--ink2);line-height:1.45;margin-top:3px}
+.gate{width:96px;flex:none;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:0 4px}
+.gate .gt{font-size:var(--fs-micro);font-weight:800;letter-spacing:.05em;color:var(--ink);text-transform:uppercase}
+.gate .gd{font-size:var(--fs-micro);color:var(--ink3);line-height:1.35;margin-top:2px}
+.gate .ga{color:var(--accent);font-size:15px;line-height:1;margin-bottom:3px}
+
+/* ---------- column blocks ---------- */
+.cols{display:grid;gap:20px}
+.c2{grid-template-columns:1fr 1fr}
+.c3{grid-template-columns:1fr 1fr 1fr}
+.blk h3{font-size:var(--fs-h3);font-weight:700;margin-bottom:8px;padding-bottom:5px;border-bottom:2px solid var(--accent);display:inline-block}
+.blk ul{list-style:none}
+.blk li{font-size:var(--fs-body);line-height:1.5;color:var(--ink2);padding-left:14px;position:relative;margin-bottom:6px}
+.blk li:before{content:"";position:absolute;left:1px;top:.65em;width:6px;height:2px;background:var(--accent)}
+.blk li b{color:var(--ink);font-weight:650}
+
+/* ---------- extension chips ---------- */
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.chip{border:1px solid var(--line);border-left:3px solid var(--accent);padding:9px 12px;border-radius:0 3px 3px 0;background:var(--softer)}
+.chip .ct{font-size:var(--fs-micro);font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.055em;margin-bottom:4px}
+.chip .cd{font-size:var(--fs-small);color:var(--ink2);line-height:1.48}
+
+/* ---------- footer ---------- */
+footer{padding:24px 46px 30px;background:var(--ink);color:#c9d1d9;margin-top:auto}
+footer .ft{font-size:var(--fs-small);letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#fff;margin-bottom:11px}
+.wmap{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.w{border-left:2px solid rgba(255,255,255,.28);padding-left:10px}
+.w .wp{font-size:calc(var(--fs-h2) * .84);font-weight:800;color:#fff;line-height:1}
+.w .wl{font-size:var(--fs-small);margin-top:3px;line-height:1.4;color:#aeb9c4}
+.fnote{font-size:var(--fs-small);line-height:1.55;color:#95a3b1;border-top:1px solid #2d353d;padding-top:12px}
+.fnote b{color:#dfe6ec}
+
+/* ---------- responsive webpage layout; A1 export keeps the poster grid ---------- */
+@media screen and (max-width:1600px){
+  body:not(.a1) header,body:not(.a1) section,body:not(.a1) footer{padding-left:clamp(18px,3vw,38px);padding-right:clamp(18px,3vw,38px)}
+  body:not(.a1) .rail{padding-left:clamp(18px,3vw,38px);padding-right:clamp(18px,3vw,38px)}
+  body:not(.a1) table.requirements,body:not(.a1) table.continuity,body:not(.a1) table.raci{display:block}
+  body:not(.a1) table.requirements thead,body:not(.a1) table.continuity thead,body:not(.a1) table.raci thead{display:none}
+  body:not(.a1) table.requirements tbody,body:not(.a1) table.continuity tbody,body:not(.a1) table.raci tbody{display:grid;gap:12px}
+  body:not(.a1) table.requirements tr,body:not(.a1) table.continuity tr,body:not(.a1) table.raci tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:3px;overflow:hidden;background:#fff}
+  body:not(.a1) table.requirements td,body:not(.a1) table.continuity td,body:not(.a1) table.raci td{display:block;border-bottom:1px solid var(--line);padding:12px 14px;background:#fff}
+  body:not(.a1) table.requirements td:nth-child(1),body:not(.a1) table.requirements td:nth-child(2),body:not(.a1) table.continuity td:nth-child(1),body:not(.a1) table.continuity td:nth-child(2),body:not(.a1) table.raci td:nth-child(1){grid-column:1/-1}
+  body:not(.a1) table.requirements td:nth-child(1){background:var(--soft);border-bottom:2px solid var(--accent)}
+  body:not(.a1) table.requirements td:nth-child(2)::before{content:"Requirement";display:block;font-size:var(--fs-micro);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:800;margin-bottom:5px}
+  body:not(.a1) table.requirements td:nth-child(3)::before{content:"Type & milestone"}
+  body:not(.a1) table.requirements td:nth-child(4)::before{content:"Level of information need"}
+  body:not(.a1) table.requirements td:nth-child(5)::before{content:"Decision served, and why this and not more"}
+  body:not(.a1) table.requirements td:nth-child(6)::before{content:"Acceptance: rule · check · evidence"}
+  body:not(.a1) table.continuity td:nth-child(3)::before{content:"Failure it prevents"}
+  body:not(.a1) table.continuity td:nth-child(4)::before{content:"Evidence that it worked"}
+  body:not(.a1) table.requirements td:nth-child(n+3)::before,body:not(.a1) table.continuity td:nth-child(n+3)::before,body:not(.a1) table.raci td:nth-child(n+2)::before{display:block;font-size:var(--fs-micro);text-transform:uppercase;letter-spacing:.07em;color:var(--accent);font-weight:800;margin-bottom:5px}
+  body:not(.a1) table.raci{--role1:"Task team";--role2:"Lead appointed party";--role3:"Client / landlord";--role4:"Operations / FM"}
+  body:not(.a1) table.raci td:nth-child(2)::before{content:var(--role1)}
+  body:not(.a1) table.raci td:nth-child(3)::before{content:var(--role2)}
+  body:not(.a1) table.raci td:nth-child(4)::before{content:var(--role3)}
+  body:not(.a1) table.raci td:nth-child(5)::before{content:var(--role4)}
+  body:not(.a1) table.raci-station{--role2:"Lead appointed party";--role3:"Client information manager";--role4:"Operations / FM"}
+  body:not(.a1) table.raci-mall{--role2:"Lead appointed party";--role3:"Landlord FM";--role4:"Landlord Leasing"}
+  body:not(.a1) table.raci-campus{--role2:"Lead appointed party";--role3:"Client FM";--role4:"Client Security / EHS"}
+  body:not(.a1) table.diag{display:block}
+  body:not(.a1) table.diag tbody{display:block}
+  body:not(.a1) table.diag tr{display:grid;grid-template-columns:minmax(150px,210px) 1fr;border-bottom:1px solid var(--line)}
+  body:not(.a1) table.diag td{padding:14px;border-bottom:none}
+}
+@media screen and (max-width:1200px){
+  body:not(.a1) .c3{grid-template-columns:1fr}
+  body:not(.a1) .rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  body:not(.a1) .arrow{display:none}
+  body:not(.a1) .pipe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  body:not(.a1) .gate{grid-column:1/-1;width:auto;padding:7px}
+  body:not(.a1) .gate .ga{transform:rotate(90deg);margin:0 0 5px}
+  body:not(.a1) .chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:1000px){
+  body:not(.a1) .c2{grid-template-columns:1fr}
+  body:not(.a1) .metarow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body:not(.a1) .metabox:nth-child(2){border-right:none}
+  body:not(.a1) .metabox:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  body:not(.a1) .wmap{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+}
+@media screen and (max-width:760px){
+  body:not(.a1) .quad{grid-template-columns:1fr}
+  body:not(.a1) .q{border-right:none;border-bottom:1px solid var(--line)}
+  body:not(.a1) .q:last-child{border-bottom:none}
+  body:not(.a1) .sh{gap:9px}
+  body:not(.a1) .sh .note{flex-basis:100%;margin-left:35px}
+  body:not(.a1) table.diag tr{grid-template-columns:1fr}
+  body:not(.a1) table.diag td{padding:12px 14px}
+  body:not(.a1) table.diag td:first-child{border-bottom:1px dashed var(--line);background:var(--soft)}
+}
+@media screen and (max-width:600px){
+  body:not(.a1) .card{width:100%;min-height:100vh;margin:0;box-shadow:none}
+  body:not(.a1) header{padding-top:22px;padding-bottom:22px}
+  body:not(.a1) section{padding-top:22px;padding-bottom:22px}
+  body:not(.a1) .rail,body:not(.a1) .pipe{grid-template-columns:1fr}
+  body:not(.a1) .gate{grid-column:auto}
+  body:not(.a1) table.requirements tr,body:not(.a1) table.continuity tr,body:not(.a1) table.raci tr{grid-template-columns:1fr}
+  body:not(.a1) table.requirements td,body:not(.a1) table.continuity td,body:not(.a1) table.raci td{grid-column:1/-1}
+  body:not(.a1) .chips,body:not(.a1) .wmap{grid-template-columns:1fr}
+  body:not(.a1) .metarow{grid-template-columns:1fr}
+  body:not(.a1) .metabox{border-right:none;border-bottom:1px solid var(--line)}
+  body:not(.a1) .metabox:last-child{border-bottom:none}
+  body:not(.a1) .sh .num{width:24px;height:24px}
+  body:not(.a1) .sh .note{margin-left:33px}
+}
+@media print{
+  @page{size:A1 portrait;margin:0}
+  body{background:#fff}
+  .card{width:594mm;min-height:841mm;margin:0;box-shadow:none}
+}
+
+</style>
+<style>:root{--accent:#B5651D;--k:1.0660}</style>
+<title>Maritime Square Tsing Yi — RECO7605 Card 2</title></head>
+<body>
+<div class="card">
+<div class="pgnum">Card 2 of 3</div>
+
+<header>
+  <div class="eyebrow">RECO7605 &middot; Through-Life Information Management Proposal &middot; Task Selection Card</div>
+  <h1>A Trading Shopping Centre Where the Information Problem Is Rate of Change, Not Handover</h1>
+  <div class="h1sub">Client is the property and retail business of <b>MTR Corporation Limited</b>, which manages Maritime Square (青衣城), a regional shopping mall within the Tsing Yi Station integrated development. Commercial, letting and operating decisions interact, while tenant alterations rewrite the asset record far more often than projects. <b>One complication defines the proposal:</b> railway operations follow a safety-first regime, while the mall follows lease and trading rules; two management functions meet within an integrated structure, and information must cross their operational boundary without assuming identical legal ownership or O&amp;M duties. Scope covers a refurbishment and extension scenario <b>plus the recurring fit-out cycle it feeds</b>.</div>
+  <div class="metarow">
+    <div class="metabox"><div class="k">Asset class</div><div class="v">Regional shopping mall integrated with a live station &mdash; dense MEP, high churn</div></div>
+    <div class="metabox"><div class="k">Lifecycle scope</div><div class="v">Design &rarr; Construction &rarr; Handover, and the fit-out loop after it</div></div>
+    <div class="metabox"><div class="k">Governance driver</div><div class="v">Commercial delivery, consistency, repeatable checking</div></div>
+    <div class="metabox fit"><div class="k">Strongest angle</div><div class="v">Standardised exchange that remains usable through repeated tenant changes</div></div>
+  </div>
+</header>
+
+<div class="rail">
+  <div class="stg"><div class="t">Design</div><div class="d">Refurbishment scheme and landlord base services, set so that repeated tenant units can be checked against one rule set rather than reviewed one by one.</div></div>
+  <div class="arrow">&#10142;</div>
+  <div class="stg"><div class="t">Construction</div><div class="d">Works phased around trading hours; many short-duration tenant contractors work inside a landlord-controlled base.</div></div>
+  <div class="arrow">&#10142;</div>
+  <div class="stg"><div class="t">Handover</div><div class="d">Two handovers, not one: the project to Operations, and every tenant unit to the landlord register before the shop opens.</div></div>
+  <div class="arrow">&#10142;</div>
+  <div class="stg" style="border-left-color:#16191d"><div class="t" style="color:#16191d">Continuity thread</div><div class="d">Versioned demise, space and asset-instance identities, with explicit relationships carried from lease plan through fit-out into maintenance, billing and performance records.</div></div>
+</div>
+
+<section>
+  <div class="sh"><div class="num">1</div><h2>Selected context</h2><div class="note">Organizational &middot; Asset &middot; Project &middot; Stakeholder</div></div>
+  <div class="quad">
+    <div class="q"><div class="qt">Organizational context</div><ul>
+      <li><b>Property arm of a listed operator.</b> MTR&rsquo;s property business manages the mall as part of its station shopping-centre portfolio. Commercial delivery, efficiency and risk matter, but statutory building, fire, utility and occupancy requirements remain constraints.</li>
+      <li>Portfolio-level questions include rental yield, footfall, tenant sales performance, energy cost and downtime; the OIR therefore has to serve letting and commercial decisions as well as maintenance.</li>
+      <li>Value of information is judged in rent-free days, operating cost and dispute handling, but legal ownership and O&amp;M boundaries must be established from property and contract records rather than inferred from common branding.</li>
+    </ul></div>
+    <div class="q"><div class="qt">Asset context</div><ul>
+      <li>A multi-level retail podium integrated with a live station and public transport interchange. The shared complex creates structural, service, egress and operational interfaces; their exact legal and maintenance boundaries are a project assumption to verify.</li>
+      <li>Government information material records that the shopping complex opened in April 1999. The second phase opened in December 2017, held its grand opening on 7 February 2018 and was fully operating in Q1 2018; current public pages describe about 630,000 square feet and over 190 shops. These dates provide historical context, not an as-built project baseline.</li>
+      <li>A large stock of <b>repeated unit types</b> is assumed: similar shop shells, back-of-house spaces and risers make scalable checking more valuable than bespoke review.</li>
+      <li>Dense tenant-facing MEP &mdash; HVAC, vertical transport, fire and life safety &mdash; with demises that may change whenever a lease changes.</li>
+    </ul></div>
+    <div class="q"><div class="qt">Project context</div><ul>
+      <li><b>Project scenario:</b> refurbishment and extension while the centre trades; access, noise, dust and egress constraints set the programme.</li>
+      <li>Tenant fit-out runs as a continuous parallel programme with many separate appointments of very different sizes.</li>
+      <li>Historic works packages may overlap in ceilings and risers, creating multiple contractual and physical interfaces that need explicit responsibility records.</li>
+    </ul></div>
+    <div class="q"><div class="qt">Stakeholder context</div><ul>
+      <li><b>Appointing party side:</b> Projects, Asset &amp; Facilities Management, Leasing and Letting, Finance, Marketing and Security.</li>
+      <li><b>Supply chain:</b> design consultancy, main contractor, M&amp;E contractor, specialist fa&ccedil;ade and life-safety packages, and tenant contractors and designers.</li>
+      <li><b>External:</b> fire and buildings authorities, utility suppliers, MTR railway operations at the station interface, and tenants as information producers outside the main works contract. The Joint Office for Water Seepage covers Kwai Tsing, but any site-specific role, responsibility or complaint history must be verified rather than assumed.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><div class="num">2</div><h2>Information diagnosis</h2><div class="note">Existing practices &middot; problems &middot; decision needs &middot; intended uses &middot; IT ecosystem</div></div>
+  <table class="diag">
+    <tr><td>Existing practice<span>design assumptions to validate</span></td><td>Lease plans and demise boundaries may be held as PDFs and drawings in a letting system, separately from the building model. Fit-out proposals may arrive by email or portal as drawings and specifications. Asset data may sit in a spreadsheet or CAFM register populated at handover and maintained manually, with certificates and O&amp;M manuals in PDF bundles. Electricity supply billing, air-conditioning or management-charge allocation, and turnover-rent reporting are <b>separate commercial data domains</b> governed by utility and lease arrangements; none is a universal meter-allocation rule. These practices require confirmation from landlord documents.</td></tr>
+    <tr><td>Pain points<span>where the assumed pattern fails</span></td><td>The recurring pattern is <b>compliance without utility</b>: deliverables satisfy a checklist but cannot support operational workflow. Fit-out approvals return as static archives that must be re-entered. Package interfaces &mdash; a wet area between contractors or a slab beside plant above &mdash; may lack a recorded accountable owner, slowing attribution. Records go stale when nobody owns the requirement document, and versions multiply. Information may be shared before checking, then relied upon. Maintenance needs surface just before opening, when the only remedy is backfilling.</td></tr>
+    <tr><td>Decision needs<span>who must decide what, when</span></td><td><b>Design:</b> which refurbishment scheme keeps trading, egress and plant capacity within agreed limits? <b>Fit-out consent:</b> does the tenant design stay within HVAC, electrical, structural, fire, drainage and signage requirements? <b>Construction:</b> is each package interface assigned, coordinated and tested? <b>Handover:</b> can the unit be registered, billed and insured on opening day? <b>Operation:</b> which element and party are responsible for a complaint, and what warranty or defects term actually applies? <b>Commercial:</b> which zones underperform and merit reallocation?</td></tr>
+    <tr><td>Intended information uses<span>what the deliverable is for</span></td><td>Letting and tender marketing &middot; fit-out approval and consent &middot; asset registration and maintenance planning &middot; energy allocation and tenant billing &middot; liability and warranty evidence &middot; life-safety and evacuation planning &middot; space reconfiguration and portfolio reporting. Several uses are <b>commercial</b>, which distinguishes this asset and requires tenancy-facing information as well as construction data.</td></tr>
+    <tr><td>IT ecosystem<span>systems to confirm and join</span></td><td>Project CDE for the refurbishment &middot; letting and tenancy system holding demise plans and lease terms &middot; CAFM/CMMS for maintenance &middot; BMS and landlord-side metering for energy &middot; turnover-rent reporting &middot; occupancy and footfall sensors &middot; reporting across governed interfaces. <b>The assumed structural weakness:</b> the demise is the unit of commercial value while the asset is the unit of maintenance; unless versioned identifiers and explicit relationships connect them, records diverge. Discovery must confirm system ownership and interface rights.</td></tr>
+  </table>
+</section>
+
+<section>
+  <div class="sh"><div class="num">3</div><h2>Information requirements and deliverables</h2><div class="note">Task 1 &mdash; written to be testable, with the reason each was selected</div></div>
+  <table class="requirements">
+    <thead><tr>
+      <th style="width:36px">ID</th>
+      <th style="width:404px">Requirement &mdash; at what milestone, who provides what, in which form</th>
+      <th style="width:104px">Type &amp; milestone</th>
+      <th style="width:78px">Level of information need</th>
+      <th style="width:404px">Decision served, and why this and not more</th>
+      <th style="width:430px">Acceptance &mdash; rule &middot; check &middot; evidence</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="idc">IR-01</td>
+        <td><b>Demise and responsibility boundary set.</b> Before appointment and design freeze, the appointing party shall establish the PIR and EIR; the lead appointed party shall establish EIRs for its suppliers. At design freeze the appointed party shall provide, for every lettable unit, a versioned demise ID, boundary geometry, and landlord, tenant, shared and supplier responsibilities for each element or service crossing the boundary, in the model and a schedule reconciled to the letting system.</td>
+        <td><span class="tag ac">PIR</span><span class="tag">AIR</span><span class="tag">EIR</span><br>Client &rarr; appointed party<br>Design freeze</td>
+        <td><b>G</b> boundary volumes<br><b>A</b> demise ID, role, use class<br><b>D</b> lease-plan reference</td>
+        <td>Decides who pays, maintains and responds, and must be settled before fit-out. Boundary responsibility matters more than tenant interior detail; shared interfaces may have several executors but one accountable party for each decision.</td>
+        <td>Rule: each unit links to a current versioned demise ID and each crossing has an accountable party &middot; Check: model-to-tenancy reconciliation and FM/Legal review &middot; Evidence: signed schedule, reconciliation report and exception closures</td></tr>
+      <tr><td class="idc">IR-02</td>
+        <td><b>Tenant fit-out consent pack.</b> Before consent, the tenant&rsquo;s appointed party shall submit a one-page structured summary <b>plus the necessary drawings, calculations, specifications and test evidence</b> for HVAC, electrical, structural, fire/egress, drainage/waterproofing, signage and fa&ccedil;ade interfaces. The landlord shall issue its limits, designated-contractor restrictions and site constraints with the consent requirement. Before the tenant supplier is appointed, the landlord or lead appointed party shall issue the appointment-specific EIR; the supplier receives and responds to it.</td>
+        <td><span class="tag ac">PIR</span><span class="tag">EIR</span><br>Landlord &rarr; tenant supplier<br>Before fit-out consent</td>
+        <td><b>G</b> connection points; risk-based sections<br><b>A</b> loads, demands, limits<br><b>D</b> calculations, specs, tests</td>
+        <td>This is the assumed highest-volume exchange. Proportionate evidence is needed, not an indiscriminate full tenant model: a summary aids review, while attachments carry the proof. Limits must be issued before submission, otherwise compliance cannot be tested.</td>
+        <td>Rule: every stated limit is compared and evidence linked; no unassessed life-safety penetration &middot; Check: competent technical review of summary and attachments &middot; Evidence: comment/closure log, available-capacity confirmation and consent recorded against demise ID</td></tr>
+      <tr><td class="idc">IR-03</td>
+        <td><b>Water-risk element and interface register.</b> At each package handover the contractor shall record waterproofing and drainage elements in wet areas and package interfaces: location, element ID, accountable party, all executing packages, installation date, applicable warranty or defects terms and linked water-test evidence. Each interface may involve several contracts, but it shall have one named accountable party for coordination and one defined escalation route.</td>
+        <td><span class="tag ac">PIR</span><span class="tag">AIR</span><span class="tag">EIR</span><br>Client &rarr; works contractor<br>Package handover</td>
+        <td><b>G</b> zone, floor, room<br><b>A</b> accountable party, terms, status<br><b>D</b> tests, details</td>
+        <td>Liability turns on interface responsibility and evidence, not model completeness. A single accountable owner can coordinate multiple executors without pretending that one works package owns every part of a shared interface. Only water-risk areas and interfaces need this detailed register.</td>
+        <td>Rule: each element has an accountable party and each interface has coordination and escalation ownership &middot; Check: reconcile element/interface schedules with package boundaries and test records &middot; Evidence: signed register, warranty references and water-test links; unresolved interfaces block package acceptance</td></tr>
+      <tr><td class="idc">IR-04</td>
+        <td><b>Structured asset transfer in an open schema.</b> At handover the appointed party shall deliver landlord-maintained assets as versioned, machine-readable data using an agreed schema, mandatory fields, controlled values and a published data dictionary. The location model shall support facility&rarr;floor&rarr;space&rarr;component relationships plus shared-system and many-to-many links, and a named client data steward shall own changes. Trial loading into the CAFM register is required, not PDF manuals alone.</td>
+        <td><span class="tag ac">PIR</span><span class="tag">AIR</span><span class="tag">EIR</span><br>Client &rarr; appointed party<br>Handover</td>
+        <td><b>G</b> simplified location<br><b>A</b> full mandatory set<br><b>D</b> linked, not embedded</td>
+        <td>A room-based mall benefits from a clear location hierarchy, but shared plant and services also need relationship records. The defensible standard is an open, governed schema chosen for actual topology and receiving-system needs, not a format selected by habit.</td>
+        <td>Rule: schema version and mandatory fields are fixed before modelling &middot; Check: conformance, duplicate/orphan tests and CAFM trial load &middot; Evidence: schema, dictionary, validation report and rejection log with owner, due date, closure proof and acceptance authority</td></tr>
+      <tr><td class="idc">IR-05</td>
+        <td><b>Meter, zone and allocation mapping.</b> Before commissioning the contractor shall map each landlord energy meter, HVAC zone and occupancy sensor to the spaces, assets and network objects it serves, using effective-dated many-to-many relationships. Energy tariffs, measured consumption and area-based service-charge allocations shall be recorded as separate fields; turnover-rent reporting shall link to the lease and demise, not be treated as an energy-allocation method.</td>
+        <td><span class="tag ac">PIR</span><span class="tag">AIR</span><span class="tag">EIR</span><br>Client &rarr; commissioning contractor<br>Commissioning &rarr; handover</td>
+        <td><b>G</b> served space, network<br><b>A</b> point ID, tariff, allocation, dates<br><b>D</b> commissioning and lease references</td>
+        <td>Live readings need a defensible route to a tenant, zone or asset. Shared meters and HVAC zones can serve several spaces, while turnover rent is a lease-calculation domain; separating them prevents a technically neat but commercially false allocation.</td>
+        <td>Rule: every point has explicit served relationships and effective dates; each allocation states basis and area definition &middot; Check: Finance/Leasing review a sample allocation and FM trace network relationships &middot; Evidence: mapping table, reconciliation report and closed exception register</td></tr>
+      <tr><td class="idc">IR-06</td>
+        <td><b>Warranty, defects and certificate linkage.</b> Before handover the appointed party shall record six mandatory fields per applicable asset: <b>asset ID, installation date, manufacturer, model, serial number and warranty expiry</b>, plus links to tests, commissioning records, O&amp;M manuals and statutory documents. Certificate applicability shall be recorded at the correct building, part, system, unit or asset level, not assumed to be per unit. Defects-liability and warranty periods shall follow the actual contract and manufacturer terms.</td>
+        <td><span class="tag ac">PIR</span><span class="tag">AIR</span><span class="tag">EIR</span><br>Client &rarr; appointed party<br>Handover</td>
+        <td><b>G</b> none new<br><b>A</b> 6 fields, applicability<br><b>D</b> linked certificates, manuals</td>
+        <td>The course opening case shows the recovery cost created when warranty data is missing. In a centre with equipment turnover, a complete and correctly linked record can protect a claim; no universal twelve-month defects period should be invented.</td>
+        <td>Rule: mandatory fields are complete or justified N/A by asset class; date tests are field-specific &middot; Check: installation/commissioning dates are not future, warranty expiry is later than installation where applicable, and links resolve to the correct scope &middot; Evidence: validation report and sampled review; unclosed critical gaps hold the proposed acceptance gate</td></tr>
+      <tr><td class="idc">IR-07</td>
+        <td><b>Alteration write-back record.</b> For every post-handover tenant fit-out, repair, replacement or reconfiguration, the party making the change shall submit a structured record against affected demise, space and asset IDs. The client data steward shall validate and publish it to the master record. The AIR shall be made enforceable through the applicable lease, consent or works agreement and shall name the steward, approver, effective date and emergency-change route.</td>
+        <td><span class="tag ac">AIR</span><br>Client &rarr; tenant and works suppliers<br>Continuous</td>
+        <td><b>G</b> only if topology changes<br><b>A</b> what, when, who, approval<br><b>D</b> photos, test evidence</td>
+        <td>In a trading centre the record is rewritten constantly. Write-back is valuable only when an obligation and an owner exist; otherwise it is an aspiration. Versioned relationships preserve history while the current operational record stays usable.</td>
+        <td>Rule: every change carries IDs, date, effective date, submitter and approver &middot; Check: validation before publication plus quarterly sample against site &middot; Evidence: revision history, rejected-change log with closure, and reconciliation report</td></tr>
+      <tr><td class="idc">IR-08</td>
+        <td><b>Permitted-use and disclosure record.</b> Each release of tenant, occupancy, footfall, security or personal information shall state purpose, recipients, confidentiality or personal-data status, lawful basis where applicable, access level, retention and deletion rule. The information owner shall authorise use; CDE state and suitability status are workflow metadata, not privacy or confidentiality permission.</td>
+        <td><span class="tag ac">OIR</span><span class="tag">AIR</span><br>Client information owner &rarr; all participants<br>Before every release</td>
+        <td><b>G</b> n/a<br><b>A</b> purpose, class, basis, retention<br><b>D</b> release note, access log</td>
+        <td>Sales and footfall by unit reveal tenant performance; layout and access data have security consequences; personal data invokes PDPO duties. Opening a file does not permit reliance or reuse, and WIP/Shared/Published status does not supply a lawful basis.</td>
+        <td>Rule: no release without purpose, owner approval and appropriate access/retention controls &middot; Check: release audit and periodic access review &middot; Evidence: approved release, access log and privacy assessment where required</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><b>Explicit exclusions.</b> A full federated model of tenant interiors is not normally required; however risk locations shall still provide the sections, nodes, drawings, calculations or local models needed to test fire, structure, waterproofing, MEP and life-safety interfaces. Detailed concealed-void geometry is excluded only where no work or safety-critical assessment requires it. Decorative finishes are attributes and photographs, not modelled objects. LOIN is the minimum justified for a decision, not a blanket ban on evidence.</div>
+</section>
+
+<section>
+  <div class="sh"><div class="num">4</div><h2>Collaborative delivery and assurance</h2><div class="note">Task 2 &mdash; production, exchange, review, authorization, acceptance, responsibility, assurance</div></div>
+  <div class="pipe">
+    <div class="node"><div class="nt">WIP</div><div class="nd">Each task team, including each tenant contractor, develops in its own workspace and remains responsible. Nothing is relied upon before it leaves here.</div></div>
+    <div class="gate"><div class="ga">&#8594;</div><div class="gt">Check &middot; Review &middot; Approve</div><div class="gd">originating task team</div></div>
+    <div class="node"><div class="nt">Shared</div><div class="nd">Controlled, normally read-only coordination space for authorised project participants. Classification and permitted use govern access; sharing progressively does not imply acceptance.</div></div>
+    <div class="gate"><div class="ga">&#8594;</div><div class="gt">Lead review &middot; Client authorise</div><div class="gd">lead appointed party &rarr; appointing party</div></div>
+    <div class="node"><div class="nt">Published</div><div class="nd">Authorised by the appointing party for a stated use. Consented fit-outs, accepted as-built information and signed registers may appear here, but contractual acceptance is separately recorded.</div></div>
+    <div class="gate"><div class="ga">&#8644;</div><div class="gt">Cross-process journal</div><div class="gd">all states &middot; records manager</div></div>
+    <div class="node"><div class="nt">Archive</div><div class="nd"><b>The fourth CDE state for immutable audit and retention, not an active production workspace or merely the end of Published.</b> The audit and retention layer records versions, reviews, releases, acceptance and disposition across WIP, Shared and Published. Rejected or revised Shared/Published information returns to WIP.</div></div>
+  </div>
+  <div class="cols c2">
+    <div class="blk"><h3>Responsibility allocation</h3>
+      <table class="raci raci-mall">
+        <thead><tr><th>Activity</th><th>Task team</th><th>Lead appointed party</th><th>Landlord FM / technical</th><th>Landlord Leasing / commercial</th></tr></thead>
+        <tbody>
+          <tr><td>Set technical limits and base rules</td><td>Consult</td><td>Support</td><td><b>Accountable / Responsible</b></td><td>Consult</td></tr>
+          <tr><td>Set lease and commercial rules</td><td>Inform</td><td>Consult</td><td>Consult</td><td><b>Accountable / Responsible</b></td></tr>
+          <tr><td>Produce fit-out / works information</td><td><b>Responsible</b></td><td><b>Accountable</b></td><td>Consult</td><td>Inform</td></tr>
+          <tr><td>Check against standards &amp; schema</td><td>Support</td><td><b>Responsible</b></td><td><b>Accountable</b></td><td>Inform</td></tr>
+          <tr><td>Approve entry to Shared</td><td><b>Accountable / Responsible</b></td><td>Consult</td><td>Inform</td><td>Inform</td></tr>
+          <tr><td>Review and authorise submission</td><td>Inform</td><td><b>Accountable / Responsible</b></td><td>Consult</td><td>Inform</td></tr>
+          <tr><td>Authorise release to Published</td><td>Inform</td><td><b>Responsible</b></td><td><b>Accountable</b></td><td>Consult</td></tr>
+          <tr><td>Consent a tenant fit-out</td><td>Consult</td><td><b>Responsible</b></td><td><b>Accountable</b></td><td>Consult</td></tr>
+          <tr><td>Accept at handover gate</td><td>Consult</td><td><b>Responsible</b></td><td><b>Accountable</b></td><td>Consult</td></tr>
+          <tr><td>Publish to asset register</td><td>Inform</td><td>Consult</td><td><b>Accountable / Responsible</b></td><td>Inform</td></tr>
+          <tr><td>Write back an alteration</td><td><b>Responsible</b></td><td>Consult</td><td><b>Accountable / Responsible</b></td><td>Inform</td></tr>
+          <tr><td>Authorise information release</td><td>Inform</td><td><b>Responsible</b></td><td><b>Accountable</b></td><td>Consult</td></tr>
+        </tbody>
+      </table>
+      <div class="callout" style="margin-top:11px">Tenant contractors are information producers outside the main works contract, so obligations must sit in the <b>lease, consent conditions and supplier appointments</b>, supported by permits, insurance and inspection provisions. Lead appointed party review, appointing-party authorisation to Published, contractual acceptance and FM ingestion are different actions; none should be inferred from a CDE status alone.</div>
+    </div>
+    <div class="blk"><h3>Assurance arrangements</h3>
+      <ul>
+        <li><b>Required reviews at each gate.</b> The task team checks and approves release to Shared; the lead appointed party reviews deliverables against the EIR, acceptance criteria and LOIN; the appointing party then reviews against the same EIR, acceptance criteria and LOIN and authorises release to Published. Contractual acceptance remains a separate decision.</li>
+        <li><b>Proportionate controls, deliberately.</b> A small fit-out is checked against issued limits, interfaces and risk-relevant evidence, while landlord systems receive full conformance testing. Proportion is a documented design decision, not a relaxation.</li>
+        <li><b>Four controlled steps at every submission:</b> authorised channel &rarr; syntax audit of naming, metadata and schema &rarr; interface and spatial review against the agreed acceptance view &rarr; information-owner sign-off on mandatory parameters.</li>
+        <li><b>Automated checking at the assumed volume.</b> Repeated units can support scalable completeness, controlled-list, duplicate, link and schema tests, leaving human review for interfaces and judgement.</li>
+        <li><b>Phased delivery tables</b> state what must be verifiable at each stage, so equipment data is not demanded before procurement and identity is not left until opening day.</li>
+        <li><b>Rejection log with owner, due date, repeat-rejection indicator and closure evidence.</b> Repeated failure may mean the rule itself needs correction, not only the submission.</li>
+        <li><b>Payment, consent and opening gates</b> can be tied to verified information, alongside lease, permit, insurance and inspection provisions. They are important controls, not the only leverage over a short-duration contractor.</li>
+        <li><b>One requirement document, one owner, one version.</b> The requirements register is maintained and reviewed so unowned documents do not drift into contradictory versions.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><div class="num">5</div><h2>Information continuity and usability</h2><div class="note">Task 3 &mdash; checking, transfer, transformation, integration, updating, maintenance</div></div>
+  <table class="continuity">
+    <thead><tr><th style="width:150px">Mechanism</th><th style="width:530px">How it is operated across design, construction and handover &mdash; and after</th><th style="width:470px">Failure it prevents on this asset</th><th style="width:286px">Evidence that it worked</th></tr></thead>
+    <tbody>
+      <tr><td><b>Checking</b></td><td>Rules are attached to requirement items from the first issue and run automatically; fit-out submissions are checked against the fitting-out limits rather than reviewed subjectively.</td><td>Approval by appearance: a submission that looks complete but carries no load figures, so the breach is discovered when the plant is already overloaded.</td><td>Validation and conformance reports per submission; exception register.</td></tr>
+      <tr><td><b>Transfer</b></td><td>Project and tenant-alteration information follow a controlled route into a common container set. Handover changes status, custody, stewardship and permitted use; logical lineage can remain continuous while data are mapped or transformed into receiving systems. Legal ownership changes only by agreement.</td><td>Project archive and landlord register populations that never reconcile, or an assumption that handover automatically transfers intellectual-property ownership.</td><td>Transmittal and revision log; container lineage; transformation mapping and rights/stewardship references.</td></tr>
+      <tr><td><b>Transformation</b></td><td>Geometry is simplified to location and boundary, attributes become the register, documents become linked records. Only verified information authorised for operational use crosses the controlled PIM-to-AIM/CAFM exchange; contractual acceptance and CAFM ingestion remain separately evidenced.</td><td>An archive of construction models that FM cannot search, and a CAFM populated by manual re-entry from PDFs.</td><td>Field mapping table signed by FM before modelling; reconciliation report.</td></tr>
+      <tr><td><b>Integration</b></td><td>Versioned demise and space records, asset instances, and metering or sensor points are joined through explicit relationships rather than forced into one identifier. This supports commercial, maintenance and performance questions across systems.</td><td>Energy, maintenance and leasing held in separate systems with no defensible answer to a cross-system question.</td><td>Cross-system reconciliation for a defined test scope; exception closures and relationship-quality report.</td></tr>
+      <tr><td><b>Updating</b></td><td>Field change captured on a mobile form &rarr; synced to the CDE &rarr; validated &rarr; written to the master register, with spatial change only where topology changed. Tagging connects the physical asset to its record.</td><td>The register becoming fiction within months in an asset that changes several times a year, after which no one consults it.</td><td>Revision history with approver and date; quarterly sampled site check.</td></tr>
+      <tr><td><b>Maintenance</b></td><td>Demise and location identities are versioned through reconfiguration. Replaced equipment receives a new instance ID linked to its predecessor and successor, while functional location and asset class persist. The governed register is maintained, and open exports plus a data dictionary reduce software dependence.</td><td>Unreadable records after a system change, lost demise history, or replacement equipment mistakenly inheriting the identity and warranty of the old instance.</td><td>Restore test; readable open export; data dictionary; replacement-history and reconciliation report.</td></tr>
+    </tbody>
+  </table>
+  <div class="cols c2" style="margin-top:16px">
+    <div class="blk"><h3>The usability test the record must pass</h3>
+      <ul>
+        <li><b>Find</b> &mdash; can a technician locate the asset and confirm the record matches the physical tag behind a shopfront that changed owner last year?</li>
+        <li><b>Act</b> &mdash; can the work order be raised without re-keying, and can the affected tenant be identified from the same record?</li>
+        <li><b>Prove</b> &mdash; are the manual, test certificate and warranty retrievable in one step, and is the responsible package named?</li>
+        <li><b>Update</b> &mdash; does the completed change, including a tenant&rsquo;s own alteration, return to the controlled record?</li>
+      </ul>
+      <div class="callout" style="margin-top:9px"><b>Approved is not usable.</b> A handover that ticks every checklist but fails these four questions transfers its cost to the operations team, in a business where that cost shows up as tenant complaints and unbilled energy.</div>
+    </div>
+    <div class="blk"><h3>Continuity risks specific to this asset</h3>
+      <ul>
+      <li><b>Change rate exceeds project rate.</b> The dominant information event is not handover but the next refit, so the write-back loop is the core of the design, and the handover specification has to be written so it survives being edited hundreds of times.</li>
+      <li><b>Demise moves independently of the building.</b> Two shops merge, one splits; boundaries and ownership attributes must be versioned, not overwritten, or historic liability becomes unrecoverable.</li>
+      <li><b>Producers outside the contract.</b> Tenant contractors will not adopt a heavy process; the requirement must be small enough that compliance is easier than non-compliance.</li>
+      <li><b>Commercial sensitivity of the same data.</b> Occupancy and sales information may be commercially sensitive, personal, or both. Classification must follow the lease/data agreement and PDPO status, with permitted use enforced at record level.</li>
+      <li><b>Station interface.</b> Mall and railway functions may involve different owners, managers, duty holders and registers. A shared identifier convention and agreed interface schedule are needed before either record can be relied upon at the boundary.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section style="border-bottom:none">
+  <div class="sh"><div class="num">6</div><h2>Evaluation and justification</h2><div class="note">Task 4 &mdash; why this approach suits this particular client</div></div>
+  <div class="cols c3">
+    <div class="blk"><h3>Expected value</h3><ul>
+      <li><b>Faster consent and fewer avoidable rent-free days.</b> Automated routine completeness and limit checks can reduce iterations, while competent technical, fire/egress and interface review remains.</li>
+      <li><b>Liability disputes shortened.</b> Named responsibility at every interface plus linked test records is the difference between a two-day and a two-month answer on a seepage complaint.</li>
+      <li><b>Warranty recovery instead of write-off</b>, from six attributes that cost almost nothing to capture.</li>
+      <li><b>Energy and space decisions on evidence.</b> Once metering, occupancy and space share identifiers, underused zones and over-serving plant become visible rather than argued about.</li>
+      <li><b>Lower rework.</b> Interface and capacity conflicts resolve in the model, not in a ceiling above a trading shop.</li>
+      <li><b>The register becomes computable</b>, so analytics and later automation are a continuation rather than a fresh start.</li>
+    </ul></div>
+    <div class="blk"><h3>Practical feasibility</h3><ul>
+      <li><b>Costed where the client already feels pain.</b> If confirmed, existing consent-delay and dispute-handling budget lines provide a baseline, so the business case need not depend only on abstract efficiency claims.</li>
+      <li><b>Light on the supply chain.</b> Tenant contractors submit a structured pack against limits, not a model; the heavy modelling sits with the landlord&rsquo;s own appointed parties.</li>
+      <li><b>Integrates systems once confirmed.</b> Discovery will verify any letting, CAFM and energy platforms, their ownership, interfaces and access rights; the proposal would then join them by identifier rather than replace them.</li>
+      <li><b>Enforceable through contract and consent.</b> Information obligations should attach to appointments, leases and consent conditions, supported by permits, insurance and inspection rights; the exact mechanism must be confirmed in the governing documents.</li>
+      <li><b>Phased and reversible.</b> One zone or one floor can prove the ruleset before it is applied across the centre.</li>
+      <li><b>Open exchange keeps options open</b>, so a future change of CAFM or analytics vendor is a migration rather than a re-survey.</li>
+    </ul></div>
+    <div class="blk"><h3>Assumptions &amp; limitations</h3><ul>
+      <li><b>Verified public facts:</b> the Maritime Square name, April 1999 opening of the shopping complex, location within the Tsing Yi Station integrated development, approximate 630,000-square-foot scale, more than 190 shops, MTR property-business management, and second-phase opening in December 2017, grand opening on 7 February 2018 and full operation in Q1 2018.</li>
+      <li><b>Verified general frameworks:</b> statutory building, fire and utility requirements apply; the Joint Office for Water Seepage covers Kwai Tsing. Neither fact proves a specific Maritime Square process, complaint history or responsibility allocation.</li>
+      <li><b>Assumption:</b> the landlord uses the described letting, portal, CAFM, metering and approval processes; no landlord manual, lease, fee schedule or internal system document is quoted.</li>
+      <li><b>Assumption:</b> the client controls the demise register, can require identifier conventions, and can impose proportionate information duties through lease, consent and supplier agreements.</li>
+      <li><b>Assumption:</b> property ownership, station/mall O&amp;M boundaries, nominated-contractor restrictions, area-charge formulae, turnover-rent reporting and defects/warranty terms follow the project scenario; each must be confirmed from the relevant documents.</li>
+      <li><b>Limitation:</b> a CDE manages information but does not control programme, cost or scope, and cannot by itself prevent late submissions or slow consent.</li>
+      <li><b>Limitation:</b> adoption is the real risk. Tenant contractors may have limited capability and high turnover; informal sharing will bypass workflow unless the controlled route is contractually and practically necessary.</li>
+      <li><b>Limitation:</b> proportionate controls require judgement; too light degrades the register, too heavy collapses compliance. The repeat-rejection indicator helps tune the balance.</li>
+      <li><b>Limitation:</b> commercial confidentiality and personal-data duties constrain reuse, so value is capped by permitted use and privacy controls, not only by technology.</li>
+    </ul></div>
+  </div>
+  <div class="chips">
+    <div class="chip"><div class="ct">Commercial &amp; contractual</div><div class="cd">The requirement specifies and the execution plan proposes how. AIR/PIR requirements become binding only when incorporated into the relevant appointment, lease or consent, with model-versus-drawing precedence and level boundaries fixed before modelling. Tenant obligations must be proportionate to the consent and supported by defined review and dispute routes.</div></div>
+    <div class="chip"><div class="ct">Stakeholder capability</div><div class="cd">Capability is a hypothesis to assess, not a stereotype: landlord and tenant teams may vary in information-management capacity. The design shifts base information and limits upstream, then uses capability assessment, guidance and mobilisation support so the tenant&rsquo;s task is structured comparison rather than unnecessary authoring.</div></div>
+    <div class="chip"><div class="ct">Information burden &amp; cost</div><div class="cd">Burden is contained by excluding unnecessary tenant interior modelling, using structured summaries, retaining risk-based drawings, calculations and specifications, and running automated checks before submission. Exclusions and required evidence are published so contractors are not surprised later.</div></div>
+    <div class="chip"><div class="ct">Interoperability</div><div class="cd">An open, versioned schema supports the mall&rsquo;s room-based location hierarchy and the many-to-many relationships needed for shared plant and services. The format is selected for topology, receiving-system constraints and long-term readability, not presented as a universal default.</div></div>
+    <div class="chip"><div class="ct">Security &amp; access</div><div class="cd">Layout, access and life-safety information is triaged before sharing, with least-privilege access and a recorded purpose. Sales, footfall and occupancy datasets are classified by contract, personal-data status and permitted use; where personal data is involved, PDPO purpose limitation, lawful basis, minimisation, access, retention/deletion and incident handling apply independently of CDE status.</div></div>
+    <div class="chip"><div class="ct">Wider organisational reuse</div><div class="cd">The demise-space-asset relationship model, limit-value consent pack and write-back loop can transfer to other centres after validation. Property ownership, station interfaces, lease terms, charging rules and statutory boundaries remain site-specific.</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft">Where this card earns credit</div>
+  <div class="wmap">
+    <div class="w"><div class="wp">25%</div><div class="wl">Information requirements &amp; deliverables &mdash; sections 2 and 3, including exclusions and the topology argument</div></div>
+    <div class="w"><div class="wp">25%</div><div class="wl">Collaborative delivery &amp; assurance &mdash; section 4, proportionate control and the lease-side obligation</div></div>
+    <div class="w"><div class="wp">20%</div><div class="wl">Continuity &amp; usability &mdash; section 5, six mechanisms and change-rate as the governing risk</div></div>
+    <div class="w"><div class="wp">15%</div><div class="wl">Evaluation &amp; justification &mdash; section 6, value expressed in revenue and dispute terms</div></div>
+    <div class="w"><div class="wp">15%</div><div class="wl">Communication &mdash; report, supporting material and executive video of maximum three minutes</div></div>
+  </div>
+  <div class="fnote"><b>Order of work.</b> Business objective &rarr; decision &rarr; information question &rarr; requirement &rarr; produce and verify &rarr; review and accept &rarr; use &rarr; maintain and feed back. Nothing here starts from a model, platform or standard: the open schema, CDE states and analytics are consequences of decisions named in section 2. <b>Why this card is coherent:</b> versioned demise, space and asset relationships run through all four tasks. <b>Assessment note:</b> the five weights allocate the 60% coursework component, not the whole course. <b>Submission naming:</b> Group 2 &ndash; Report &middot; Group 2 &ndash; Video &middot; Group 2 &ndash; [Student Name] &ndash; Statement &middot; Group 2 &ndash; [Student Name] &ndash; Peer Assessment. Interim: no more than two A4 pages; the formal brief states 23:39 on 29 November 2026, while a course slide shows 23:59, so follow the final Moodle/course notice. Final: 23:59 on 13 December 2026 via Moodle. Video: MP4, maximum three minutes, maximum 500 MB, with voice-over.</div>
+</footer>
+</div>
+<script>
+(function () {
+  if (new URLSearchParams(window.location.search).has("a1")) {
+    document.body.classList.add("a1");
+  }
+})();
+
+</script>
+</body></html>

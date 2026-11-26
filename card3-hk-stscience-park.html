@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --accent:#7a7a7a; --ink:#16191d; --ink2:#414a54; --ink3:#6b7683;
+  --line:#d8dde3; --bg:#ffffff; --soft:#f4f6f8; --softer:#fafbfc;
+  --k:1.45; --pw:3508px; --ph:4967px;
+  --fs-micro:10.5px; --fs-small:11.5px; --fs-meta:12px; --fs-body:13.2px;
+  --fs-table:12.7px; --fs-h3:14.5px; --fs-h2:22.5px; --fs-h1:39px; --fs-lead:16.5px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#e9ecef}
+body{
+  font-family:"Segoe UI","Microsoft YaHei","PingFang HK","Noto Sans SC","Noto Sans HK","Helvetica Neue",Arial,sans-serif;
+  background:#e9ecef;color:var(--ink);line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+body:not(.a1){
+  --fs-micro:12px; --fs-small:13px; --fs-meta:13px;
+  --fs-body:clamp(14px,1vw,17px); --fs-table:clamp(14px,.95vw,17px);
+  --fs-h3:clamp(17px,1.25vw,21px); --fs-h2:clamp(24px,1.9vw,34px);
+  --fs-h1:clamp(32px,3.2vw,58px); --fs-lead:clamp(16px,1.25vw,21px);
+}
+.card{
+  width:min(1800px,calc(100% - 24px));min-height:calc(100vh - 24px);
+  background:var(--bg);position:relative;overflow:hidden;display:flex;
+  flex-direction:column;align-items:stretch;margin:12px auto;
+  box-shadow:0 4px 24px rgba(22,25,29,.08);
+}
+body.a1{width:var(--pw);background:#fff}
+body.a1 .card{
+  width:calc(var(--pw) / var(--k));zoom:var(--k);min-height:var(--ph);
+  max-width:none;margin:0;box-shadow:none;
+}
+.pad{padding:0 46px}
+h1,.h1sub,.q,.blk,td,th,.chip,.node,.gate,footer{overflow-wrap:anywhere}
+
+/* ---------- header ---------- */
+header{border-bottom:3px solid var(--accent);padding:34px 46px 26px}
+.eyebrow{font-size:var(--fs-micro);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:var(--fs-h1);line-height:1.14;font-weight:700;letter-spacing:-.015em;margin:11px 0 8px;max-width:1330px}
+.h1sub{font-size:var(--fs-lead);color:var(--ink2);line-height:1.5;max-width:1420px}
+.h1sub b{color:var(--ink);font-weight:600}
+.metarow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:19px;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.metabox{padding:10px 14px;border-right:1px solid var(--line);background:var(--softer)}
+.metabox:last-child{border-right:none}
+.metabox .k{font-size:var(--fs-micro);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);font-weight:700}
+.metabox .v{font-size:var(--fs-small);color:var(--ink);font-weight:600;margin-top:3px;line-height:1.4}
+.fit{background:var(--accent);color:#fff}
+.fit .k{color:rgba(255,255,255,.78)}
+.fit .v{color:#fff}
+body:not(.a1) .pgnum{position:static;text-align:right;margin:14px 20px 0;font-size:var(--fs-micro)}
+.pgnum{position:absolute;right:46px;top:36px;font-size:var(--fs-meta);color:var(--ink3);letter-spacing:.1em;text-transform:uppercase}
+
+/* ---------- stage rail ---------- */
+.rail{display:flex;align-items:center;gap:0;padding:18px 46px;background:var(--soft);border-bottom:1px solid var(--line)}
+.stg{flex:1;padding:11px 15px;border-left:4px solid var(--accent);background:#fff;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.stg .t{font-size:var(--fs-small);font-weight:700;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+.stg .d{font-size:var(--fs-micro);color:var(--ink2);margin-top:3px;line-height:1.45}
+.arrow{width:34px;text-align:center;color:var(--ink3);font-size:17px;flex:none}
+
+/* ---------- sections ---------- */
+section{padding:26px 46px 24px;border-bottom:1px solid var(--line)}
+.sh{display:flex;align-items:baseline;gap:13px;margin-bottom:15px;flex-wrap:wrap}
+.sh .num{font-size:var(--fs-meta);font-weight:800;color:#fff;background:var(--accent);width:26px;height:26px;border-radius:2px;display:flex;align-items:center;justify-content:center;flex:none;transform:translateY(3px)}
+.sh h2{font-size:var(--fs-h2);font-weight:700;letter-spacing:-.01em}
+.sh .note{font-size:var(--fs-small);color:var(--ink3);font-style:italic;margin-left:4px}
+
+/* ---------- context quadrants ---------- */
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.q{padding:13px 17px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.q:nth-child(2n){border-right:none}
+.q:nth-last-child(-n+2){border-bottom:none}
+.q .qt{font-size:var(--fs-micro);letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--accent);margin-bottom:7px}
+.q ul{list-style:none}
+.q li{font-size:var(--fs-body);line-height:1.5;color:var(--ink2);padding-left:13px;position:relative;margin-bottom:5px}
+.q li:before{content:"";position:absolute;left:0;top:.65em;width:5px;height:5px;background:var(--accent);border-radius:50%;opacity:.55}
+.q li b{color:var(--ink);font-weight:600}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-size:var(--fs-table)}
+th{background:var(--accent);color:#fff;text-align:left;padding:8px 10px;font-size:var(--fs-micro);letter-spacing:.075em;text-transform:uppercase;font-weight:700;line-height:1.3}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2);line-height:1.48}
+tr:nth-child(even) td{background:var(--softer)}
+td b,td strong{color:var(--ink);font-weight:650}
+td .lbl{display:block;font-size:var(--fs-micro);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:700;margin-bottom:2px}
+.idc{font-weight:800;color:var(--accent);font-size:var(--fs-small);white-space:nowrap}
+.tag{display:inline-block;font-size:var(--fs-micro);font-weight:700;padding:1.5px 5px;border-radius:2px;background:var(--soft);color:var(--ink2);border:1px solid var(--line);margin:0 2px 2px 0;white-space:nowrap}
+.tag.ac{background:var(--accent);color:#fff;border-color:var(--accent)}
+.diag td:first-child{width:150px;font-weight:700;color:var(--ink);font-size:var(--fs-table);background:#fff}
+.diag tr:nth-child(even) td:first-child{background:#fff}
+.diag td:first-child span{display:block;font-size:var(--fs-micro);font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+
+/* ---------- callouts ---------- */
+.callout{border-left:4px solid var(--accent);background:var(--soft);padding:11px 15px;font-size:var(--fs-body);color:var(--ink2);line-height:1.5;margin-top:13px;border-radius:0 3px 3px 0}
+.callout b{color:var(--ink)}
+.quote{font-style:italic}
+
+/* ---------- CDE pipeline ---------- */
+.pipe{display:flex;align-items:stretch;gap:0;margin-bottom:14px}
+.node{flex:1;border:1px solid var(--line);border-top:3px solid var(--accent);padding:9px 11px;background:#fff;border-radius:2px}
+.node .nt{font-size:var(--fs-small);font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.node .nd{font-size:var(--fs-micro);color:var(--ink2);line-height:1.45;margin-top:3px}
+.gate{width:96px;flex:none;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:0 4px}
+.gate .gt{font-size:var(--fs-micro);font-weight:800;letter-spacing:.05em;color:var(--ink);text-transform:uppercase}
+.gate .gd{font-size:var(--fs-micro);color:var(--ink3);line-height:1.35;margin-top:2px}
+.gate .ga{color:var(--accent);font-size:15px;line-height:1;margin-bottom:3px}
+
+/* ---------- column blocks ---------- */
+.cols{display:grid;gap:20px}
+.c2{grid-template-columns:1fr 1fr}
+.c3{grid-template-columns:1fr 1fr 1fr}
+.blk h3{font-size:var(--fs-h3);font-weight:700;margin-bottom:8px;padding-bottom:5px;border-bottom:2px solid var(--accent);display:inline-block}
+.blk ul{list-style:none}
+.blk li{font-size:var(--fs-body);line-height:1.5;color:var(--ink2);padding-left:14px;position:relative;margin-bottom:6px}
+.blk li:before{content:"";position:absolute;left:1px;top:.65em;width:6px;height:2px;background:var(--accent)}
+.blk li b{color:var(--ink);font-weight:650}
+
+/* ---------- extension chips ---------- */
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.chip{border:1px solid var(--line);border-left:3px solid var(--accent);padding:9px 12px;border-radius:0 3px 3px 0;background:var(--softer)}
+.chip .ct{font-size:var(--fs-micro);font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.055em;margin-bottom:4px}
+.chip .cd{font-size:var(--fs-small);color:var(--ink2);line-height:1.48}
+
+/* ---------- footer ---------- */
+footer{padding:24px 46px 30px;background:var(--ink);color:#c9d1d9;margin-top:auto}
+footer .ft{font-size:var(--fs-small);letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#fff;margin-bottom:11px}
+.wmap{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.w{border-left:2px solid rgba(255,255,255,.28);padding-left:10px}
+.w .wp{font-size:calc(var(--fs-h2) * .84);font-weight:800;color:#fff;line-height:1}
+.w .wl{font-size:var(--fs-small);margin-top:3px;line-height:1.4;color:#aeb9c4}
+.fnote{font-size:var(--fs-small);line-height:1.55;color:#95a3b1;border-top:1px solid #2d353d;padding-top:12px}
+.fnote b{color:#dfe6ec}
+
+/* ---------- responsive webpage layout; A1 export keeps the poster grid ---------- */
+@media screen and (max-width:1600px){
+  body:not(.a1) header,body:not(.a1) section,body:not(.a1) footer{padding-left:clamp(18px,3vw,38px);padding-right:clamp(18px,3vw,38px)}
+  body:not(.a1) .rail{padding-left:clamp(18px,3vw,38px);padding-right:clamp(18px,3vw,38px)}
+  body:not(.a1) table.requirements,body:not(.a1) table.continuity,body:not(.a1) table.raci{display:block}
+  body:not(.a1) table.requirements thead,body:not(.a1) table.continuity thead,body:not(.a1) table.raci thead{display:none}
+  body:not(.a1) table.requirements tbody,body:not(.a1) table.continuity tbody,body:not(.a1) table.raci tbody{display:grid;gap:12px}
+  body:not(.a1) table.requirements tr,body:not(.a1) table.continuity tr,body:not(.a1) table.raci tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:3px;overflow:hidden;background:#fff}
+  body:not(.a1) table.requirements td,body:not(.a1) table.continuity td,body:not(.a1) table.raci td{display:block;border-bottom:1px solid var(--line);padding:12px 14px;background:#fff}
+  body:not(.a1) table.requirements td:nth-child(1),body:not(.a1) table.requirements td:nth-child(2),body:not(.a1) table.continuity td:nth-child(1),body:not(.a1) table.continuity td:nth-child(2),body:not(.a1) table.raci td:nth-child(1){grid-column:1/-1}
+  body:not(.a1) table.requirements td:nth-child(1){background:var(--soft);border-bottom:2px solid var(--accent)}
+  body:not(.a1) table.requirements td:nth-child(2)::before{content:"Requirement";display:block;font-size:var(--fs-micro);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:800;margin-bottom:5px}
+  body:not(.a1) table.requirements td:nth-child(3)::before{content:"Type & milestone"}
+  body:not(.a1) table.requirements td:nth-child(4)::before{content:"Level of information need"}
+  body:not(.a1) table.requirements td:nth-child(5)::before{content:"Decision served, and why this and not more"}
+  body:not(.a1) table.requirements td:nth-child(6)::before{content:"Acceptance: rule · check · evidence"}
+  body:not(.a1) table.continuity td:nth-child(3)::before{content:"Failure it prevents"}
+  body:not(.a1) table.continuity td:nth-child(4)::before{content:"Evidence that it worked"}
+  body:not(.a1) table.requirements td:nth-child(n+3)::before,body:not(.a1) table.continuity td:nth-child(n+3)::before,body:not(.a1) table.raci td:nth-child(n+2)::before{display:block;font-size:var(--fs-micro);text-transform:uppercase;letter-spacing:.07em;color:var(--accent);font-weight:800;margin-bottom:5px}
+  body:not(.a1) table.raci{--role1:"Task team";--role2:"Lead appointed party";--role3:"Client / landlord";--role4:"Operations / FM"}
+  body:not(.a1) table.raci td:nth-child(2)::before{content:var(--role1)}
+  body:not(.a1) table.raci td:nth-child(3)::before{content:var(--role2)}
+  body:not(.a1) table.raci td:nth-child(4)::before{content:var(--role3)}
+  body:not(.a1) table.raci td:nth-child(5)::before{content:var(--role4)}
+  body:not(.a1) table.raci-station{--role2:"Lead appointed party";--role3:"Client information manager";--role4:"Operations / FM"}
+  body:not(.a1) table.raci-mall{--role2:"Lead appointed party";--role3:"Landlord FM";--role4:"Landlord Leasing"}
+  body:not(.a1) table.raci-campus{--role2:"Lead appointed party";--role3:"Client FM";--role4:"Client Security / EHS"}
+  body:not(.a1) table.diag{display:block}
+  body:not(.a1) table.diag tbody{display:block}
+  body:not(.a1) table.diag tr{display:grid;grid-template-columns:minmax(150px,210px) 1fr;border-bottom:1px solid var(--line)}
+  body:not(.a1) table.diag td{padding:14px;border-bottom:none}
+}
+@media screen and (max-width:1200px){
+  body:not(.a1) .c3{grid-template-columns:1fr}
+  body:not(.a1) .rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  body:not(.a1) .arrow{display:none}
+  body:not(.a1) .pipe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  body:not(.a1) .gate{grid-column:1/-1;width:auto;padding:7px}
+  body:not(.a1) .gate .ga{transform:rotate(90deg);margin:0 0 5px}
+  body:not(.a1) .chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:1000px){
+  body:not(.a1) .c2{grid-template-columns:1fr}
+  body:not(.a1) .metarow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body:not(.a1) .metabox:nth-child(2){border-right:none}
+  body:not(.a1) .metabox:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  body:not(.a1) .wmap{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+}
+@media screen and (max-width:760px){
+  body:not(.a1) .quad{grid-template-columns:1fr}
+  body:not(.a1) .q{border-right:none;border-bottom:1px solid var(--line)}
+  body:not(.a1) .q:last-child{border-bottom:none}
+  body:not(.a1) .sh{gap:9px}
+  body:not(.a1) .sh .note{flex-basis:100%;margin-left:35px}
+  body:not(.a1) table.diag tr{grid-template-columns:1fr}
+  body:not(.a1) table.diag td{padding:12px 14px}
+  body:not(.a1) table.diag td:first-child{border-bottom:1px dashed var(--line);background:var(--soft)}
+}
+@media screen and (max-width:600px){
+  body:not(.a1) .card{width:100%;min-height:100vh;margin:0;box-shadow:none}
+  body:not(.a1) header{padding-top:22px;padding-bottom:22px}
+  body:not(.a1) section{padding-top:22px;padding-bottom:22px}
+  body:not(.a1) .rail,body:not(.a1) .pipe{grid-template-columns:1fr}
+  body:not(.a1) .gate{grid-column:auto}
+  body:not(.a1) table.requirements tr,body:not(.a1) table.continuity tr,body:not(.a1) table.raci tr{grid-template-columns:1fr}
+  body:not(.a1) table.requirements td,body:not(.a1) table.continuity td,body:not(.a1) table.raci td{grid-column:1/-1}
+  body:not(.a1) .chips,body:not(.a1) .wmap{grid-template-columns:1fr}
+  body:not(.a1) .metarow{grid-template-columns:1fr}
+  body:not(.a1) .metabox{border-right:none;border-bottom:1px solid var(--line)}
+  body:not(.a1) .metabox:last-child{border-bottom:none}
+  body:not(.a1) .sh .num{width:24px;height:24px}
+  body:not(.a1) .sh .note{margin-left:33px}
+}
+@media print{
+  @page{size:A1 portrait;margin:0}
+  body{background:#fff}
+  .card{width:594mm;min-height:841mm;margin:0;box-shadow:none}
+}
+
+</style>
+<style>:root{--accent:#1D4E89;--k:1.063335}</style>
+<title>Hong Kong Science Park — RECO7605 Card 3</title></head>
+<body>
+<div class="card">
+<div class="pgnum">Card 3 of 3</div>
+
+<header>
+  <div class="eyebrow">RECO7605 &middot; Through-Life Information Management Proposal &middot; Task Selection Card</div>
+  <h1>A Research Campus Requiring Verification of Existing-Phase Records, Protection of Sensitive Tenant Information, and a Record That Must Outlive Several Software Generations</h1>
+  <div class="h1sub">In this scenario, the client is <b>Hong Kong Science and Technology Parks Corporation (HKSTP)</b>, a statutory body under the Hong Kong Science and Technology Parks Corporation Ordinance (Cap. 565), wholly owned by the Government. It develops, lets and operates the multi-phase campus for research tenants, with Government support and commercial income from property, facilities and services. It is an asset steward rather than the operator of every tenant&rsquo;s research process: much of what happens inside leased laboratories cannot be observed, modelled or owned as landlord information. Scope covers design, construction and handover of a new development phase and recurring laboratory fit-outs, <b>and their information relationship with existing phases whose record fragmentation, completeness and systems must be verified by discovery</b>.</div>
+  <div class="metarow">
+    <div class="metabox"><div class="k">Asset class</div><div class="v">Research and office campus &mdash; phased, occupied and served by networked utilities</div></div>
+    <div class="metabox"><div class="k">Lifecycle scope</div><div class="v">Design &rarr; Construction &rarr; Handover, against an existing baseline to be verified</div></div>
+    <div class="metabox"><div class="k">Governance driver</div><div class="v">Stewardship, long-term retention, security-minded sharing</div></div>
+    <div class="metabox fit"><div class="k">Strongest angle</div><div class="v">Declared uncertainty and governed interfaces with tenant-controlled information</div></div>
+  </div>
+</header>
+
+<div class="rail">
+  <div class="stg"><div class="t">Design</div><div class="d">Scheme based on a reality-captured baseline of affected existing phases and tie-in zones, with provenance, method, accuracy and confidence for every required value.</div></div>
+  <div class="arrow">&#10142;</div>
+  <div class="stg"><div class="t">Construction</div><div class="d">New works connect to live campus networks &mdash; power, water, drainage, telecoms and facility-specific process utilities &mdash; whose records and confidence may differ by phase.</div></div>
+  <div class="arrow">&#10142;</div>
+  <div class="stg"><div class="t">Handover</div><div class="d">Landlord asset information is reconciled with minimum tenant-controlled interface and custody information; tenant research IP and unnecessary personal data are excluded.</div></div>
+  <div class="arrow">&#10142;</div>
+  <div class="stg" style="border-left-color:#16191d"><div class="t" style="color:#16191d">Continuity thread</div><div class="d">Persistent functional-location and asset-class identifiers; replacement components receive new instance IDs linked to predecessor/successor, with open formats that survive system and software change.</div></div>
+</div>
+
+<section>
+  <div class="sh"><div class="num">1</div><h2>Selected context</h2><div class="note">Organizational &middot; Asset &middot; Project &middot; Stakeholder</div></div>
+  <div class="quad">
+    <div class="q"><div class="qt">Organizational context</div><ul>
+      <li><b>Public statutory body acting as asset steward and commercial operator.</b> Its concerns include asset stewardship, safety, long-term operation, tenant service, financial sustainability and accountability for Government support &mdash; not only rental yield.</li>
+      <li>Mandate spans research-ecosystem development, campus operation and safety, environment and carbon reporting. Each generates a different information demand and a different level of access.</li>
+      <li>Because it does not own or control every tenant&rsquo;s research process, equipment or data, its information strategy is necessarily about <b>defined interfaces, lawful use and custody</b>, not complete capture.</li>
+    </ul></div>
+    <div class="q"><div class="qt">Asset context</div><ul>
+      <li>The Science Park opened in 2002; Phase 1 opened in 2004; the first three Phase 3 buildings opened in September 2014, with later Phase 3 works planned in stages. The campus is therefore multi-phase, not one uniform information baseline.</li>
+      <li>Specialised services are <b>facility-specific</b>: examples include chemical co-working, biomedical support and cleanrooms. Gases, deionised water, waste services and operating hours vary; 24-hour access does not guarantee uninterrupted power or cooling.</li>
+      <li>The campus occupies reclaimed waterfront land at Pak Shek Kok beside Tolo Harbour. <b>Working assumption to test:</b> buried-utility records vary in completeness, currency and confidence; existing phases predate a unified, verified information baseline.</li>
+    </ul></div>
+    <div class="q"><div class="qt">Project context</div><ul>
+      <li><b>Project scenario:</b> a new development phase on land already occupied by campus infrastructure, so the design basis depends on how far existing records can be trusted and where verification must be funded.</li>
+      <li>Running in parallel: repeated laboratory fit-outs of short duration, high technical content and long tenant-specific knowledge behind them.</li>
+      <li>Works proceed beside occupied research facilities, so interruptions to power, cooling or extraction are commercial and research-continuity events, not merely programme events.</li>
+    </ul></div>
+    <div class="q"><div class="qt">Stakeholder context</div><ul>
+      <li><b>Appointing party side:</b> Development, Facilities Management, Environment, Health &amp; Safety, Security, Corporate Real Estate and Tenant Services.</li>
+      <li><b>Supply chain:</b> design consultancy, main contractor, M&amp;E and process-utility specialists, and laboratory consultants engaged by tenants rather than by the landlord.</li>
+      <li><b>External:</b> tenants with their own equipment registers and confidentiality duties; Laboratory Persons In-Charge; environmental, buildings and electricity authorities; utility suppliers; contractors retaining warranty duties; and Government oversight and statutory reporting.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><div class="num">2</div><h2>Information diagnosis</h2><div class="note">Existing practices &middot; problems &middot; decision needs &middot; intended uses &middot; IT ecosystem</div></div>
+  <table class="diag">
+    <tr><td>Existing practice<span>working hypothesis to validate</span></td><td>Each phase was documented in its own drawing sets and native formats; earlier phases have no single project information model. Landlord-maintained assets may sit in a CAFM register, laboratory and process equipment in tenant-held registers, and fit-out approvals in document submissions. Buried services may rely on survey records of uncertain vintage. Campus spatial data, building data and live operational data may exist in separate systems, so cross-system questions are answered by people rather than by a controlled query. These are design assumptions, not verified statements about HKSTP&rsquo;s current systems.</td></tr>
+    <tr><td>Pain points<span>where the assumed pattern fails</span></td><td><b>Information is dispersed</b> &mdash; models, maps, documents, registers and systems each serve a different purpose, with no single coordinated and verified campus baseline. <b>Digital does not mean usable:</b> records may be incomplete, inconsistent, outdated, hard to find or operationally disconnected. <b>Knowledge is lost at handover</b> when requirements, checks and ownership are not defined, and tenant-specific laboratory knowledge leaves with the tenant&rsquo;s consultant. <b>Uncertainty is hidden rather than declared:</b> a record either looks precise or is silent. <b>Records age faster than the asset</b> as formats, licences and vendors change while buildings remain in service for decades.</td></tr>
+    <tr><td>Decision needs<span>who must decide what, when</span></td><td><b>Design:</b> is the existing buried-service record reliable enough for intrusive investigation, and where must verification be funded? <b>Coordination:</b> can the new phase tie into capacity that is already committed and not fully documented? <b>Fit-out consent:</b> may this laboratory proceed given structural loading, extraction, chemical storage, waste routing and emergency access? <b>Construction:</b> does the as-built concealed element match the design assumption, and what was inferred? <b>Handover:</b> which buildings, fixtures and systems are landlord-owned, maintained, insured or disclosed, and which remain tenant or supplier assets? <b>Operation:</b> after a storm, which structures can be assessed first and without network? <b>Sharing:</b> what may leave the campus, for which purpose, and on what lawful and contractual basis?</td></tr>
+    <tr><td>Intended information uses<span>what the deliverable is for</span></td><td>Risk-based brownfield design and investigation control &middot; laboratory and tenant due diligence &middot; hazardous-substance and process-utility interfaces &middot; emergency and business-continuity planning &middot; statutory and contractual reporting &middot; maintenance and condition planning on landlord assets &middot; energy and carbon analytics &middot; long-term evidence of what was built, accepted and maintained. Several uses involve <b>future users and changing systems</b>, which makes continuity a first-order requirement rather than an afterthought.</td></tr>
+    <tr><td>IT ecosystem<span>systems to confirm and join</span></td><td>Proposed campus CDE &middot; CAFM/CMMS for landlord assets &middot; GIS for campus location and networks &middot; BMS, metering and sensors &middot; tenant-held laboratory equipment registers outside landlord systems &middot; a reporting layer across governed interfaces. <b>The binding constraint is different from the other two assets:</b> not merely compatibility with one receiving system, but the assumed absence of a single coordinated, verified baseline across existing phases and tenant-controlled information. The proposal must test that assumption, then integrate confirmed systems rather than presume their contents.</td></tr>
+  </table>
+</section>
+
+<section>
+  <div class="sh"><div class="num">3</div><h2>Information requirements and deliverables</h2><div class="note">Task 1 &mdash; written to be testable, with the reason each was selected</div></div>
+  <table class="requirements">
+    <thead><tr>
+      <th style="width:36px">ID</th>
+      <th style="width:404px">Requirement &mdash; at what milestone, who provides what, in which form</th>
+      <th style="width:104px">Type &amp; milestone</th>
+      <th style="width:78px">Level of information need</th>
+      <th style="width:404px">Decision served, and why this and not more</th>
+      <th style="width:430px">Acceptance &mdash; rule &middot; check &middot; evidence</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="idc">IR-01</td>
+        <td><b>Existing-conditions baseline with declared uncertainty.</b> Before design freeze, the client shall issue this PIR and the appointed party shall translate it into the appointment-specific EIR. With its surveyor, the appointed party shall provide a baseline of affected existing phases and tie-in zones in model, point-cloud and report form; every required element or value shall carry provenance, method, date, accuracy or confidence, limitations and responsible verifier.</td>
+        <td><span class="tag ac">PIR</span><span class="tag">EIR</span><br>Client &rarr; appointed party<br>Pre-design &rarr; design freeze</td>
+        <td><b>G</b> geometry, zone<br><b>A</b> source, method, date, confidence<br><b>D</b> scans, reports</td>
+        <td>The design decision is whether to rely on the baseline or fund further verification. Communicating incomplete observability is more useful than an assumed dimension and prevents an inference being treated as a measurement. This is the campus&rsquo;s central assumed information problem, so it is placed first.</td>
+        <td>Rule: every required value has source, method, date and confidence &middot; Check: automated completeness test plus risk-based re-measurement &middot; Evidence: validation report, sampled survey comparison and reviewed uncertainty register at the same gate as the model</td></tr>
+      <tr><td class="idc">IR-02</td>
+        <td><b>Buried-service verification plan and set.</b> Before excavation, the main contractor shall provide, for services in the works zone, position, depth, owner and confidence, supported by records review, surface detection and targeted non-destructive survey. Selective trial holes may be used only under an approved permit and method statement. Low confidence or conflict shall stop the affected activity until approved verification, redesign or escalation is recorded.</td>
+        <td><span class="tag ac">PIR</span><span class="tag">EIR</span><br>Client &rarr; main contractor<br>Pre-construction &rarr; excavation</td>
+        <td><b>G</b> route, depth<br><b>A</b> owner, confidence, date<br><b>D</b> survey and permit records</td>
+        <td>Excavation beside live campus networks is a safety and continuity risk where records may be old or contradictory. The requirement turns uncertainty into a decision rule and a safe method, rather than equating verification with uncontrolled digging.</td>
+        <td>Rule: confidence is stated per service and low-confidence conflicts trigger hold, verification or redesign &middot; Check: competent person reviews survey, method statement and permit before work &middot; Evidence: signed verification log, permit references and closure of each exception</td></tr>
+      <tr><td class="idc">IR-03</td>
+        <td><b>Ownership, responsibility and custody register.</b> At each phase or laboratory handover and on change, the responsible party shall record each in-scope asset and information set: legal owner, operating responsibility, maintainer(s), information owner, data custodian(s), supplier and subcontract interfaces, access rights, physical inspection rights and personal-data status. Shared systems and vendor-managed assets shall carry relationship records, not an invented single owner.</td>
+        <td><span class="tag ac">AIR</span><span class="tag">EIR</span><br>Client &rarr; appointed party and tenant supplier<br>Handover &rarr; continuous</td>
+        <td><b>G</b> location, interface<br><b>A</b> roles, rights, class<br><b>D</b> licence or schedule reference</td>
+        <td>A leased research campus mixes landlord buildings and fixtures, tenant equipment, shared networks and supplier-managed systems. A custody field prevents the register from implying ownership or inspection authority that does not exist, while still supporting maintenance and emergency response.</td>
+        <td>Rule: every in-scope item has explicit roles or a documented shared arrangement; safety-critical responsibility cannot be unassigned &middot; Check: reconcile with tenancy, asset and contract schedules &middot; Evidence: signed register, exception log and rights references; unresolved critical gaps block acceptance</td></tr>
+      <tr><td class="idc">IR-04</td>
+        <td><b>Security-classified sharing schedule.</b> Before any release beyond its authorised working group, the CDE manager and information owner shall classify each container, record its permitted purpose, recipients, personal-data status and lawful basis where applicable, and apply least-privilege access. Classification and permitted-use metadata shall travel with the container and every external share shall be logged.</td>
+        <td><span class="tag ac">OIR</span><span class="tag">AIR</span><br>Client information owner &rarr; all participants<br>Before every release</td>
+        <td><b>G</b> n/a<br><b>A</b> class, purpose, recipient, basis<br><b>D</b> release note, access log</td>
+        <td>Campus layout, utility routing, isolation points, tenant research activity and personal data are sensitive for different reasons. Security triage sets a controlled route; it does not replace purpose limitation, minimisation or the contractual right to disclose.</td>
+        <td>Rule: no unclassified external release and no use outside the recorded purpose without reassessment &middot; Check: CDE rule test and periodic access review &middot; Evidence: classification record, approved release and access log; sensitive sets are excluded from general views by rule</td></tr>
+      <tr><td class="idc">IR-05</td>
+        <td><b>Process-utility and hazard interface record.</b> At fit-out consent, handover and every material change, the tenant or licensee responsible for the laboratory shall submit its appointed party&rsquo;s structured record. It shall distinguish <b>dangerous goods, hazardous chemicals, chemical waste and clinical waste</b>, and state location, unit, current and maximum quantity, applicable exempt-quantity or licence status, SDS reference, incompatibilities, storage and extraction, isolation point, emergency route, waste classification, registered collector and applicable manifest or trip-ticket reference.</td>
+        <td><span class="tag ac">PIR</span><span class="tag">AIR</span><span class="tag">EIR</span><br>Client &rarr; tenant supplier<br>Consent &rarr; handover &rarr; change</td>
+        <td><b>G</b> connection, zone<br><b>A</b> class, quantity, unit, threshold, permit<br><b>D</b> SDS, assessments, waste records</td>
+        <td>The landlord needs a narrow interface record to plan evacuation, response and waste routing without acquiring the research process itself. Separate categories are necessary because storage limits, licensing, collection and disposal duties differ; the landlord&rsquo;s review does not transfer the tenant&rsquo;s statutory responsibilities.</td>
+        <td>Rule: each declared substance or waste stream has the applicable fields and references; changes trigger resubmission &middot; Check: Client EHS reviews consent and handover against declared thresholds and routes &middot; Evidence: signed interface record, current SDS, licences and collector/trip-ticket records as applicable</td></tr>
+      <tr><td class="idc">IR-06</td>
+        <td><b>Post-storm offline triage package.</b> Before each storm season the campus information manager shall issue a controlled offline package to authorised responders for every priority structure: identifier, location, criticality, last condition grade, baseline imagery, isolation notes and inspection checklist, in a lightweight mobile format. The package shall carry its issue date, access restriction and expiry or review date. It supports triage only: it does not prove live plant or isolation status and does not authorise action. Responders shall use approved verification and procedures, obtain reliable live status where required and follow the defined safe fallback if status cannot be confirmed.</td>
+        <td><span class="tag ac">AIR</span><br>Campus information manager<br>Seasonal, continuous</td>
+        <td><b>G</b> reference views<br><b>A</b> ID, criticality, grade<br><b>D</b> checklist, photos</td>
+        <td>The decision within the first twenty-four hours is which structures to inspect first and whether each may stay open. Identity, location, criticality and baseline evidence inform that decision when the network does not, but reopening still requires authorised assessment under the approved procedure. Full federated models on field devices are explicitly not required.</td>
+        <td>Rule: the controlled package is current, access-restricted, readable offline and used only under the approved verification and safe-fallback procedure &middot; Check: open and search on issued devices without network, challenge a stale version, then test identifier-based sync &middot; Evidence: seasonal test record, completeness report, procedure reference and de-duplicated field-sync log</td></tr>
+      <tr><td class="idc">IR-07</td>
+        <td><b>Retention, persistence and authorised disposal rule.</b> At handover the appointed party shall deliver open, machine-readable copies where appropriate and the data dictionary; the landlord records manager shall then apply an approved record-class retention schedule, review dates, legal holds, permission matrix and disposal approval. Asset-class, functional-location and location identifiers may persist, but a replaced physical component shall receive a new instance ID linked to its predecessor and successor.</td>
+        <td><span class="tag ac">OIR</span><span class="tag">AIR</span><span class="tag">EIR</span><br>Client &rarr; appointed party &rarr; records manager<br>Handover &rarr; operation</td>
+        <td><b>G</b> open export<br><b>A</b> ID, relations, retention class<br><b>D</b> readable archive</td>
+        <td>Records and software age faster than many assets, but permanent retention of everything is neither necessary nor lawful. The durable requirement is that each retained record can be opened, interpreted and proved decades later, while disposable records are disposed of under authority.</td>
+        <td>Rule: each accepted record class has a retention trigger, period, review date and hold/disposal path; replacement instances link to history &middot; Check: restore and read a sample, validate ID relationships and audit scheduled disposal &middot; Evidence: retention schedule, restore report, data dictionary and disposal approvals</td></tr>
+      <tr><td class="idc">IR-08</td>
+        <td><b>Point-to-object mapping for campus networks and metering.</b> Before commissioning, the contractor and commissioning team shall map every new-phase metering point, sensor and network node to its serving space, asset and network position, recording upstream and downstream relationships, supply source, allocation basis and effective date. Shared meters and HVAC zones shall support many-to-many service relationships.</td>
+        <td><span class="tag ac">PIR</span><span class="tag">AIR</span><span class="tag">EIR</span><br>Client &rarr; contractor<br>Commissioning &rarr; handover</td>
+        <td><b>G</b> network geometry<br><b>A</b> node ID, supply, allocation, date<br><b>D</b> commissioning sheet</td>
+        <td>Campus networks are horizontal and continuous, so a room-and-floor taxonomy alone cannot express them. The relationships answer which supply feeds a failure, which tenants lose service, where to isolate and how consumption is allocated without inventing one space per meter.</td>
+        <td>Rule: every node resolves to a serving object and network position; shared relationships and allocation coefficients are explicit &middot; Check: upstream trace, downstream impact and a sample allocation &middot; Evidence: commissioning sheet, reconciliation report and closed exception register</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><b>Explicit exclusions.</b> Detailed modelling of tenant research equipment is not required; only the agreed custody and safety/interface fields are required and their basis may be verified through contractual evidence and periodic reconciliation rather than unrestricted entry. Full geometric capture of inaccessible concealed spaces is not required, but risk-based approved verification is. Quantities that cannot be measured may be estimates only with method and confidence stated. Complete re-drawing of the campus&rsquo;s history is not required; the new phase, tie-in zones, affected existing systems and priority structures are.</div>
+</section>
+
+<section>
+  <div class="sh"><div class="num">4</div><h2>Collaborative delivery and assurance</h2><div class="note">Task 2 &mdash; production, exchange, review, authorization, acceptance, responsibility, assurance</div></div>
+  <div class="pipe">
+    <div class="node"><div class="nt">WIP</div><div class="nd">Task teams develop in their own workspace and keep responsibility. Tenant laboratory information is produced here by the tenant&rsquo;s advisers under tenant access control.</div></div>
+    <div class="gate"><div class="ga">&#8594;</div><div class="gt">Check &middot; Review &middot; Approve</div><div class="gd">originating team and required reviewers</div></div>
+    <div class="node"><div class="nt">Shared</div><div class="nd">Controlled coordination space across authorised phases and contractors. <b>Classification, permitted purpose and least-privilege access apply;</b> Shared does not mean visible to everyone.</div></div>
+    <div class="gate"><div class="ga">&#8594;</div><div class="gt">Lead review &middot; Client authorise</div><div class="gd">lead appointed party &rarr; client information owner</div></div>
+    <div class="node"><div class="nt">Published</div><div class="nd">Authorised by the client for a stated operational or contractual use. A deliverable may be accepted separately at a named gate; publication alone is not acceptance.</div></div>
+    <div class="gate"><div class="ga">&#8644;</div><div class="gt">Cross-process journal</div><div class="gd">all states &middot; records manager</div></div>
+    <div class="node"><div class="nt">Archive</div><div class="nd"><b>The fourth CDE state for immutable audit and retention, not an active production workspace or merely the end of Published.</b> The audit and retention layer records status history, acceptance evidence, versions and disposition across WIP, Shared and Published. Access remains classified, and revisions to Shared or Published may return to WIP.</div></div>
+  </div>
+  <div class="cols c2">
+    <div class="blk"><h3>Responsibility allocation</h3>
+      <table class="raci raci-campus">
+        <thead><tr><th>Activity</th><th>Task team</th><th>Lead appointed party</th><th>Client FM / information owner</th><th>Client Security / EHS</th></tr></thead>
+        <tbody>
+          <tr><td>Capture existing baseline</td><td><b>Responsible</b></td><td><b>Accountable</b></td><td>Consult</td><td>Consult</td></tr>
+          <tr><td>Declare uncertainty</td><td><b>Responsible</b></td><td><b>Accountable</b></td><td>Consult</td><td>Consult</td></tr>
+          <tr><td>Check against standards</td><td>Support</td><td><b>Responsible</b></td><td><b>Accountable</b></td><td>Consult</td></tr>
+          <tr><td>Define information ownership and purpose</td><td>Inform</td><td>Consult</td><td><b>Accountable / Responsible</b></td><td>Consult</td></tr>
+          <tr><td>Set security policy and triage</td><td>Consult</td><td>Consult</td><td>Consult</td><td><b>Accountable / Responsible</b></td></tr>
+          <tr><td>Approve entry to Shared</td><td><b>Accountable / Responsible</b></td><td>Consult</td><td>Inform</td><td>Inform</td></tr>
+          <tr><td>Authorise release to Published</td><td>Inform</td><td><b>Responsible</b></td><td><b>Accountable</b></td><td>Consult</td></tr>
+          <tr><td>Accept / reject at contractual gate</td><td>Consult</td><td><b>Responsible</b></td><td><b>Accountable</b></td><td>Consult</td></tr>
+          <tr><td>Maintain custody and access register</td><td>Consult</td><td><b>Responsible</b></td><td><b>Accountable</b></td><td>Consult</td></tr>
+          <tr><td>Approve retention and disposal</td><td>Inform</td><td>Consult</td><td><b>Accountable / Responsible</b></td><td>Consult</td></tr>
+          <tr><td>Test restoration</td><td>Inform</td><td>Consult</td><td><b>Accountable / Responsible</b></td><td>Inform</td></tr>
+        </tbody>
+      </table>
+      <div class="callout" style="margin-top:11px">Lead-appointed-party review is not client authorisation to Published; authorisation is not acceptance; Shared access is not publication; and <b>acceptance is not unrestricted verification of tenant space or research</b>. HKSTP has SHE inspection and audit rights under its framework, while laboratory access remains controlled by the Laboratory Person In-Charge or representative. For tenant-held information the client accepts the contracted declaration and evidence basis, with reconciliation and audit rights defined in the agreement &mdash; not a fictional right to inspect everything.</div>
+    </div>
+    <div class="blk"><h3>Assurance arrangements</h3>
+      <ul>
+        <li><b>Required reviews at each gate.</b> The task team checks and approves release to Shared; the lead appointed party reviews deliverables against the EIR, acceptance criteria and LOIN; the client then reviews against the same EIR, acceptance criteria and LOIN and authorises release to Published. Contractual acceptance remains a separate decision.</li>
+        <li><b>Two gates before quality: provenance and security.</b> Every container is checked for its evidential basis and permitted use before correctness is assessed. On an occupied research campus these determine whether the remaining assurance is meaningful.</li>
+        <li><b>Four controlled steps at submission:</b> authorised channel &rarr; syntax audit of naming, metadata and schema &rarr; spatial and network review against the agreed acceptance view &rarr; information-owner sign-off on mandatory parameters.</li>
+        <li><b>Verification method matched to risk and information type.</b> Reality capture and nameplate checks for accessible conditions; automated checks for identifiers, controlled values, duplicates and links; approved non-destructive survey and permitted investigation for concealed works; stop, redesign or escalation where confidence is inadequate.</li>
+        <li><b>Requirements asked early by design.</b> Fit-out and handover needs are fixed before design freeze, avoiding discovery of register needs just before opening when the only remedy is backfilling.</li>
+        <li><b>Rejection log with a repeat-rejection indicator</b>, an assigned owner, due date and closure evidence, feeding clarification of the requirement itself rather than only correction of a submission.</li>
+        <li><b>Payment and consent gates tied to information acceptance</b>, including release of retention only when the register extract, custody entries and open-format copies are verified; these are controls among lease, insurance and inspection provisions, not the only leverage.</li>
+        <li><b>Independent competent review of safety-relevant sets</b> &mdash; hazardous substances, isolation points and egress &mdash; by a party that did not produce them. Client EHS review does not transfer tenant or Laboratory Person In-Charge duties.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><div class="num">5</div><h2>Information continuity and usability</h2><div class="note">Task 3 &mdash; checking, transfer, transformation, integration, updating, maintenance over a multi-decade campus life</div></div>
+  <table class="continuity">
+    <thead><tr><th style="width:150px">Mechanism</th><th style="width:530px">How it is operated across design, construction and handover &mdash; and after</th><th style="width:470px">Failure it prevents on this asset</th><th style="width:286px">Evidence that it worked</th></tr></thead>
+    <tbody>
+      <tr><td><b>Checking</b></td><td>Requirement items carry a rule, a check and defined evidence from the first issue. For brownfield information the primary check is provenance: what was measured, what was inferred, and by what method.</td><td>A design built on an unverified historic record, discovered as an excavation constraint rather than as a drawing error.</td><td>Uncertainty register; validation and conformance reports; verification logs.</td></tr>
+      <tr><td><b>Transfer</b></td><td>One controlled route for project and tenant-supplied interface information; handover changes status, custody, stewardship and permitted use on the same container. Legal and intellectual-property ownership changes only where the governing agreement says so.</td><td>Two disconnected archives &mdash; the project&rsquo;s and the campus&rsquo;s &mdash; and knowledge lost when the project team and the tenant&rsquo;s consultant disband.</td><td>Transmittal and revision log; unbroken container lineage; rights and stewardship references.</td></tr>
+      <tr><td><b>Transformation</b></td><td>The project model is filtered through a controlled PIM-to-AIM exchange: geometry simplified to location, attributes promoted to the register, documents linked, and the provenance flag retained so later users can see how much to trust each value. Contractual acceptance and operational-system ingestion remain separately evidenced.</td><td>An operationally unusable archive of construction models, and a register populated by manual re-entry from PDFs.</td><td>Field mapping table agreed before modelling; reconciliation report at each gate.</td></tr>
+      <tr><td><b>Integration</b></td><td>Landlord register, campus GIS, network topology, metering and tenant custody entries are joined by persistent identifiers, so upstream tracing and downstream impact become queries instead of investigations.</td><td>Answers that depend on one person remembering a decades-old intervention; duplicated records maintained independently in two systems.</td><td>Cross-system reconciliation; a worked fault-tracing example passing end to end.</td></tr>
+      <tr><td><b>Updating</b></td><td>Field change captured on a mobile form &rarr; synced &rarr; validated &rarr; written back, with one field, one approver and one route. Tenant changes return through consent and contractual update duties; Laboratory Person In-Charge access control and HKSTP SHE inspection rights remain distinct.</td><td>A baseline that is accurate at handover and fiction within five years, after which the next project repeats the survey.</td><td>Revision history with approver and date; consent/change log; periodic sampled comparison against site.</td></tr>
+      <tr><td><b>Maintenance</b></td><td>Retention is an active duty: open formats, documented context, permissions, review dates, legal holds, authorised disposal and periodic restoration testing. Asset-class, functional-location and location IDs persist; replacement components receive new instance IDs linked to predecessors.</td><td>Records that survive only as long as the software and vendor that produced them &mdash; certain to lapse on a campus measured in decades.</td><td>Successful restore test; readable open export; data dictionary; retention schedule and approved disposal record.</td></tr>
+    </tbody>
+  </table>
+  <div class="cols c2" style="margin-top:16px">
+    <div class="blk"><h3>The usability test the record must pass</h3>
+      <ul>
+        <li><b>Find</b> &mdash; can a technician or responder locate the asset, network node or substance, and confirm the record matches the physical tag?</li>
+        <li><b>Act</b> &mdash; can the user retrieve the approved work, isolation or shutdown procedure without re-keying and, where required, offline, then verify current status and use the defined safe fallback before authorised action?</li>
+        <li><b>Prove</b> &mdash; are certificates, permits, assessments and warranty terms retrievable in one step, with the responsible party named?</li>
+        <li><b>Update</b> &mdash; can a completed change, including one inside a tenant&rsquo;s laboratory, return to the controlled record?</li>
+      </ul>
+      <div class="callout" style="margin-top:9px"><b>Approved is not usable.</b> For a campus the sharper version of the same sentence is: <b>recorded is not retained.</b> Information that passes every check today but cannot be opened, understood or trusted in twenty years has failed the task, whatever its status code says.</div>
+    </div>
+    <div class="blk"><h3>Continuity risks specific to this asset</h3>
+      <ul>
+      <li><b>Uncertainty in the existing-phase baseline.</b> Continuity begins by discovering and reconciling the records actually held, so verification effort is front-loaded in a way the other two assets are not.</li>
+      <li><b>Horizontal, networked topology.</b> Campus networks are continuous rather than room-based, so location and relationship coding carries information that a room-and-floor hierarchy cannot express &mdash; and that choice should be argued from the topology, not inherited.</li>
+      <li><b>Two-decade format drift.</b> Authoring tools, licences and vendors change faster than buildings; the durable record is the governed register and open export, not the native model file.</li>
+      <li><b>Custody without unrestricted control.</b> The landlord has campus safety and reporting duties over information it does not own and cannot freely inspect. Contractual access, SHE inspection and audit rights exist, but each is bounded by its purpose, agreement and applicable law.</li>
+      <li><b>Security against usefulness.</b> Information valuable for emergency response and analytics is often sensitive, so classification, minimisation and release rules determine how usable the record can become.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section style="border-bottom:none">
+  <div class="sh"><div class="num">6</div><h2>Evaluation and justification</h2><div class="note">Task 4 &mdash; why this approach suits this particular client</div></div>
+  <div class="cols c3">
+    <div class="blk"><h3>Expected value</h3><ul>
+      <li><b>Excavation and tie-in risk controlled by evidence</b> rather than by the age of a drawing, addressing a major avoidable exposure on a phased campus.</li>
+      <li><b>Faster, safer emergency and post-storm response</b>, because criticality, isolation and access information is available where the work actually happens, including offline.</li>
+      <li><b>Faster laboratory fit-out consent</b>, since the interface and hazardous-substance information the landlord needs is defined and narrow rather than negotiated per tenant.</li>
+      <li><b>Tenant retention.</b> A research operator judges a landlord by how predictable its services and approvals are; information quality is part of the letting proposition.</li>
+      <li><b>Accountability for Government support</b> through records that remain readable and traceable subject to the approved retention, access and disposal rules.</li>
+      <li><b>A genuine digital-twin and analytics foundation</b> &mdash; joined spatial, asset and operational data &mdash; without which those initiatives start from a survey.</li>
+    </ul></div>
+    <div class="blk"><h3>Practical feasibility</h3><ul>
+      <li><b>Costed where the client already pays.</b> Verification, triage and retention are expected to displace repeated survey, investigation surprises and re-capture; a pilot must confirm that business case against actual cost baselines.</li>
+      <li><b>Sequenced by risk, not by completeness.</b> Baseline capture starts in the new works zone and the priority structures, not across the whole campus, so value appears within the first phase.</li>
+      <li><b>Small asks of tenants.</b> The requested custody, interface and hazard information is expected to overlap records held for insurance and compliance; discovery must confirm that overlap and keep the request proportionate.</li>
+      <li><b>Integrates systems once confirmed.</b> Discovery will verify CAFM, GIS, BMS and metering interfaces before integration; the proposal then links them by identifier instead of replacing them and treats the governed register rather than the native model as the maintained asset record.</li>
+      <li><b>Enforceable only when incorporated.</b> Requirements become binding through the relevant appointments, leases and consent conditions, with any payment gates expressly defined; retention obligations should sit with the landlord&rsquo;s own records function, where they can actually be met.</li>
+      <li><b>Reversible pilot.</b> One building or one utility network can prove the ruleset before campus-wide application.</li>
+    </ul></div>
+    <div class="blk"><h3>Assumptions &amp; limitations</h3><ul>
+      <li><b>Verified public facts:</b> HKSTP is a statutory body under Cap. 565, wholly owned by the Government; the Science Park opened in 2002, Phase 1 opened in 2004, and the first three Phase 3 buildings opened in September 2014; the site is at Pak Shek Kok beside Tolo Harbour.</li>
+      <li><b>Verified framework:</b> specialised laboratory services vary by facility; the SHE Handbook provides for inspection and audit and for Laboratory Person In-Charge access control; HKSTP has an SBTi-validated net-zero emissions target of 2045 against a 2020 baseline. This target is not certification of the current campus or this project.</li>
+      <li><b>Assumption:</b> internal systems, register structures and the completeness of buried-service records follow patterns described in course material; no HKSTP internal document is quoted. A discovery exercise must confirm system ownership, data quality and interface rights.</li>
+      <li><b>Project assumptions:</b> a new development phase, recurring fit-outs and the affected tie-in zones form the scenario; ownership boundaries, operational responsibilities, outage limits and information rights must be confirmed in project and tenancy documents.</li>
+      <li><b>Assumption:</b> the landlord can obtain proportionate contractual rights to tenant-held interface, hazard and custody information, alongside existing SHE rights, without demanding tenant research IP or unrestricted personal data.</li>
+      <li><b>Limitation:</b> declared uncertainty is useful only if later teams respect it; a provenance flag ignored in the field becomes a disclaimer.</li>
+      <li><b>Limitation:</b> reality capture and continuous administration have real cost, and much of the benefit is avoided loss that is harder to defend in one budget year.</li>
+      <li><b>Limitation:</b> a CDE manages information but does not control programme, cost or scope, and formal workflow can be bypassed by informal sharing.</li>
+      <li><b>Limitation:</b> security, privacy and analytic usefulness pull against each other; triage defines the route but cannot resolve every conflict in advance.</li>
+    </ul></div>
+  </div>
+  <div class="chips">
+    <div class="chip"><div class="ct">Commercial &amp; contractual</div><div class="cd">The requirement specifies and the execution plan proposes how. AIR/PIR/EIR content becomes binding only when incorporated into the relevant appointment, lease or consent; tenant obligations and any payment gates must be expressly defined. Level boundaries and model-versus-drawing precedence are fixed before modelling &mdash; on a phased campus, missing rights are a likely source of later re-survey.</div></div>
+    <div class="chip"><div class="ct">Stakeholder capability</div><div class="cd">Capability is a hypothesis to assess, not a stereotype: landlord teams, laboratory consultants and tenant suppliers may differ in domain knowledge, capacity and willingness to adopt an external process. Pre-appointment assessment, guidance and mobilisation support must test whether structured interface submissions are proportionate; the landlord should retain integration responsibility.</div></div>
+    <div class="chip"><div class="ct">Information burden &amp; cost</div><div class="cd">Burden is concentrated in the first baseline capture and reduced afterwards by automated checks, declared-uncertainty levels instead of exhaustive survey, and narrow tenant submissions. The exclusions are published so the saving is visible rather than accidental.</div></div>
+    <div class="chip"><div class="ct">Interoperability</div><div class="cd">Open, vendor-neutral exchange is not optional here: the record must outlive the platforms that made it, and campus networks must remain traceable after several system changes. Native formats stay the working copy; the open export is the durable one.</div></div>
+    <div class="chip"><div class="ct">Security &amp; access</div><div class="cd">Sensitive information is triaged, classified and shared for a recorded purpose with least-privilege access. Where personal data is involved, PDPO DPP3 purpose limitation and its exceptions apply; a new use needs a compatibility or lawful-exception assessment and, where appropriate, fresh consent. A PIA, data minimisation, de-identification, access control, retention/deletion and incident handling are required; contract access alone is not a lawful basis.</div></div>
+    <div class="chip"><div class="ct">Wider organisational reuse</div><div class="cd">The baseline-with-provenance pattern, custody register and retention rule transfer to HKSTP&rsquo;s other sites and future phases. What does not transfer unchanged is each site&rsquo;s tenant mix, facility-specific hazards, information rights, operating constraints and legal ownership boundary.</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft">Where this card earns credit</div>
+  <div class="wmap">
+    <div class="w"><div class="wp">25%</div><div class="wl">Information requirements &amp; deliverables &mdash; sections 2 and 3, with provenance and custody as first-class requirements</div></div>
+    <div class="w"><div class="wp">25%</div><div class="wl">Collaborative delivery &amp; assurance &mdash; section 4, two gates before quality and honest limits on tenant-held data</div></div>
+    <div class="w"><div class="wp">20%</div><div class="wl">Continuity &amp; usability &mdash; section 5, retention as an active duty over decades</div></div>
+    <div class="w"><div class="wp">15%</div><div class="wl">Evaluation &amp; justification &mdash; section 6, avoided-loss business case and staged feasibility</div></div>
+    <div class="w"><div class="wp">15%</div><div class="wl">Communication &mdash; report, supporting material and executive video of maximum three minutes</div></div>
+  </div>
+  <div class="fnote"><b>Order of work.</b> Business objective &rarr; decision &rarr; information question &rarr; requirement &rarr; produce and verify &rarr; review and accept &rarr; use &rarr; maintain and feed back. Reality capture, GIS, the digital twin and the analytics layer appear only as consequences of decisions named in section 2; none is the starting point. <b>Why this card is the hardest to execute well:</b> its argument depends on admitting what is uncertain, tenant-controlled or outside the landlord&rsquo;s unrestricted inspection rights. <b>Assessment note:</b> the five weights shown above allocate the 60% coursework component, not the whole course. <b>Submission naming:</b> Group 2 &ndash; Report &middot; Group 2 &ndash; Video &middot; Group 2 &ndash; [Student Name] &ndash; Statement &middot; Group 2 &ndash; [Student Name] &ndash; Peer Assessment. Interim: no more than two A4 pages; the formal brief states 23:39 on 29 November 2026, while a course slide shows 23:59, so follow the final Moodle/course notice. Final: 23:59 on 13 December 2026 via Moodle. Video: MP4, maximum three minutes, maximum 500 MB, with voice-over.</div>
+</footer>
+</div>
+<script>
+(function () {
+  if (new URLSearchParams(window.location.search).has("a1")) {
+    document.body.classList.add("a1");
+  }
+})();
+
+</script>
+</body></html>
