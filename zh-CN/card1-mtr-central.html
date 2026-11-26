@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{
+  --accent:#7a7a7a; --ink:#16191d; --ink2:#414a54; --ink3:#6b7683;
+  --line:#d8dde3; --bg:#ffffff; --soft:#f4f6f8; --softer:#fafbfc;
+  --k:1.45; --pw:3508px; --ph:4967px;
+  --fs-micro:10.5px; --fs-small:11.5px; --fs-meta:12px; --fs-body:13.2px;
+  --fs-table:12.7px; --fs-h3:14.5px; --fs-h2:22.5px; --fs-h1:39px; --fs-lead:16.5px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#e9ecef}
+body{
+  font-family:"Segoe UI","Microsoft YaHei","PingFang HK","Noto Sans SC","Noto Sans HK","Helvetica Neue",Arial,sans-serif;
+  background:#e9ecef;color:var(--ink);line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+body:not(.a1){
+  --fs-micro:12px; --fs-small:13px; --fs-meta:13px;
+  --fs-body:clamp(14px,1vw,17px); --fs-table:clamp(14px,.95vw,17px);
+  --fs-h3:clamp(17px,1.25vw,21px); --fs-h2:clamp(24px,1.9vw,34px);
+  --fs-h1:clamp(32px,3.2vw,58px); --fs-lead:clamp(16px,1.25vw,21px);
+}
+.card{
+  width:min(1800px,calc(100% - 24px));min-height:calc(100vh - 24px);
+  background:var(--bg);position:relative;overflow:hidden;display:flex;
+  flex-direction:column;align-items:stretch;margin:12px auto;
+  box-shadow:0 4px 24px rgba(22,25,29,.08);
+}
+body.a1{width:var(--pw);background:#fff}
+body.a1 .card{
+  width:calc(var(--pw) / var(--k));zoom:var(--k);min-height:calc(var(--ph) / var(--k));
+  max-width:none;margin:0;box-shadow:none;
+}
+.pad{padding:0 46px}
+h1,.h1sub,.q,.blk,td,th,.chip,.node,.gate,footer{overflow-wrap:anywhere}
+
+/* ---------- header ---------- */
+header{border-bottom:3px solid var(--accent);padding:34px 46px 26px}
+.eyebrow{font-size:var(--fs-micro);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:var(--fs-h1);line-height:1.14;font-weight:700;letter-spacing:-.015em;margin:11px 0 8px;max-width:1330px}
+.h1sub{font-size:var(--fs-lead);color:var(--ink2);line-height:1.5;max-width:1420px}
+.h1sub b{color:var(--ink);font-weight:600}
+.metarow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:19px;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.metabox{padding:10px 14px;border-right:1px solid var(--line);background:var(--softer)}
+.metabox:last-child{border-right:none}
+.metabox .k{font-size:var(--fs-micro);letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);font-weight:700}
+.metabox .v{font-size:var(--fs-small);color:var(--ink);font-weight:600;margin-top:3px;line-height:1.4}
+.fit{background:var(--accent);color:#fff}
+.fit .k{color:rgba(255,255,255,.78)}
+.fit .v{color:#fff}
+body:not(.a1) .pgnum{position:static;text-align:right;margin:14px 20px 0;font-size:var(--fs-micro)}
+.pgnum{position:absolute;right:46px;top:36px;font-size:var(--fs-meta);color:var(--ink3);letter-spacing:.1em;text-transform:uppercase}
+
+/* ---------- stage rail ---------- */
+.rail{display:flex;align-items:center;gap:0;padding:18px 46px;background:var(--soft);border-bottom:1px solid var(--line)}
+.stg{flex:1;padding:11px 15px;border-left:4px solid var(--accent);background:#fff;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.stg .t{font-size:var(--fs-small);font-weight:700;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+.stg .d{font-size:var(--fs-micro);color:var(--ink2);margin-top:3px;line-height:1.45}
+.arrow{width:34px;text-align:center;color:var(--ink3);font-size:17px;flex:none}
+
+/* ---------- sections ---------- */
+section{padding:26px 46px 24px;border-bottom:1px solid var(--line)}
+.sh{display:flex;align-items:baseline;gap:13px;margin-bottom:15px;flex-wrap:wrap}
+.sh .num{font-size:var(--fs-meta);font-weight:800;color:#fff;background:var(--accent);width:26px;height:26px;border-radius:2px;display:flex;align-items:center;justify-content:center;flex:none;transform:translateY(3px)}
+.sh h2{font-size:var(--fs-h2);font-weight:700;letter-spacing:-.01em}
+.sh .note{font-size:var(--fs-small);color:var(--ink3);font-style:italic;margin-left:4px}
+
+/* ---------- context quadrants ---------- */
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.q{padding:13px 17px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.q:nth-child(2n){border-right:none}
+.q:nth-last-child(-n+2){border-bottom:none}
+.q .qt{font-size:var(--fs-micro);letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--accent);margin-bottom:7px}
+.q ul{list-style:none}
+.q li{font-size:var(--fs-body);line-height:1.5;color:var(--ink2);padding-left:13px;position:relative;margin-bottom:5px}
+.q li:before{content:"";position:absolute;left:0;top:.65em;width:5px;height:5px;background:var(--accent);border-radius:50%;opacity:.55}
+.q li b{color:var(--ink);font-weight:600}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-size:var(--fs-table)}
+th{background:var(--accent);color:#fff;text-align:left;padding:8px 10px;font-size:var(--fs-micro);letter-spacing:.075em;text-transform:uppercase;font-weight:700;line-height:1.3}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2);line-height:1.48}
+tr:nth-child(even) td{background:var(--softer)}
+td b,td strong{color:var(--ink);font-weight:650}
+td .lbl{display:block;font-size:var(--fs-micro);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:700;margin-bottom:2px}
+.idc{font-weight:800;color:var(--accent);font-size:var(--fs-small);white-space:nowrap}
+.tag{display:inline-block;font-size:var(--fs-micro);font-weight:700;padding:1.5px 5px;border-radius:2px;background:var(--soft);color:var(--ink2);border:1px solid var(--line);margin:0 2px 2px 0;white-space:nowrap}
+.tag.ac{background:var(--accent);color:#fff;border-color:var(--accent)}
+.diag td:first-child{width:150px;font-weight:700;color:var(--ink);font-size:var(--fs-table);background:#fff}
+.diag tr:nth-child(even) td:first-child{background:#fff}
+.diag td:first-child span{display:block;font-size:var(--fs-micro);font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+
+/* ---------- callouts ---------- */
+.callout{border-left:4px solid var(--accent);background:var(--soft);padding:11px 15px;font-size:var(--fs-body);color:var(--ink2);line-height:1.5;margin-top:13px;border-radius:0 3px 3px 0}
+.callout b{color:var(--ink)}
+.quote{font-style:italic}
+
+/* ---------- CDE pipeline ---------- */
+.pipe{display:flex;align-items:stretch;gap:0;margin-bottom:14px}
+.node{flex:1;border:1px solid var(--line);border-top:3px solid var(--accent);padding:9px 11px;background:#fff;border-radius:2px}
+.node .nt{font-size:var(--fs-small);font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.node .nd{font-size:var(--fs-micro);color:var(--ink2);line-height:1.45;margin-top:3px}
+.gate{width:96px;flex:none;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:0 4px}
+.gate .gt{font-size:var(--fs-micro);font-weight:800;letter-spacing:.05em;color:var(--ink);text-transform:uppercase}
+.gate .gd{font-size:var(--fs-micro);color:var(--ink3);line-height:1.35;margin-top:2px}
+.gate .ga{color:var(--accent);font-size:15px;line-height:1;margin-bottom:3px}
+
+/* ---------- column blocks ---------- */
+.cols{display:grid;gap:20px}
+.c2{grid-template-columns:1fr 1fr}
+.c3{grid-template-columns:1fr 1fr 1fr}
+.blk h3{font-size:var(--fs-h3);font-weight:700;margin-bottom:8px;padding-bottom:5px;border-bottom:2px solid var(--accent);display:inline-block}
+.blk ul{list-style:none}
+.blk li{font-size:var(--fs-body);line-height:1.5;color:var(--ink2);padding-left:14px;position:relative;margin-bottom:6px}
+.blk li:before{content:"";position:absolute;left:1px;top:.65em;width:6px;height:2px;background:var(--accent)}
+.blk li b{color:var(--ink);font-weight:650}
+
+/* ---------- extension chips ---------- */
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.chip{border:1px solid var(--line);border-left:3px solid var(--accent);padding:9px 12px;border-radius:0 3px 3px 0;background:var(--softer)}
+.chip .ct{font-size:var(--fs-micro);font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.055em;margin-bottom:4px}
+.chip .cd{font-size:var(--fs-small);color:var(--ink2);line-height:1.48}
+
+/* ---------- footer ---------- */
+footer{padding:24px 46px 30px;background:var(--ink);color:#c9d1d9;margin-top:auto}
+footer .ft{font-size:var(--fs-small);letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#fff;margin-bottom:11px}
+.wmap{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.w{border-left:2px solid rgba(255,255,255,.28);padding-left:10px}
+.w .wp{font-size:calc(var(--fs-h2) * .84);font-weight:800;color:#fff;line-height:1}
+.w .wl{font-size:var(--fs-small);margin-top:3px;line-height:1.4;color:#aeb9c4}
+.fnote{font-size:var(--fs-small);line-height:1.55;color:#95a3b1;border-top:1px solid #2d353d;padding-top:12px}
+.fnote b{color:#dfe6ec}
+
+/* ---------- responsive webpage layout; A1 export keeps the poster grid ---------- */
+@media screen and (max-width:1600px){
+  body:not(.a1) header,body:not(.a1) section,body:not(.a1) footer{padding-left:clamp(18px,3vw,38px);padding-right:clamp(18px,3vw,38px)}
+  body:not(.a1) .rail{padding-left:clamp(18px,3vw,38px);padding-right:clamp(18px,3vw,38px)}
+  body:not(.a1) table.requirements,body:not(.a1) table.continuity,body:not(.a1) table.raci{display:block}
+  body:not(.a1) table.requirements thead,body:not(.a1) table.continuity thead,body:not(.a1) table.raci thead{display:none}
+  body:not(.a1) table.requirements tbody,body:not(.a1) table.continuity tbody,body:not(.a1) table.raci tbody{display:grid;gap:12px}
+  body:not(.a1) table.requirements tr,body:not(.a1) table.continuity tr,body:not(.a1) table.raci tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:3px;overflow:hidden;background:#fff}
+  body:not(.a1) table.requirements td,body:not(.a1) table.continuity td,body:not(.a1) table.raci td{display:block;border-bottom:1px solid var(--line);padding:12px 14px;background:#fff}
+  body:not(.a1) table.requirements td:nth-child(1),body:not(.a1) table.requirements td:nth-child(2),body:not(.a1) table.continuity td:nth-child(1),body:not(.a1) table.continuity td:nth-child(2),body:not(.a1) table.raci td:nth-child(1){grid-column:1/-1}
+  body:not(.a1) table.requirements td:nth-child(1){background:var(--soft);border-bottom:2px solid var(--accent)}
+  body:not(.a1) table.requirements td:nth-child(2)::before{content:"信息需求";display:block;font-size:var(--fs-micro);text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:800;margin-bottom:5px}
+  body:not(.a1) table.requirements td:nth-child(3)::before{content:"类型及里程碑"}
+  body:not(.a1) table.requirements td:nth-child(4)::before{content:"信息需求层级（LOIN）"}
+  body:not(.a1) table.requirements td:nth-child(5)::before{content:"支持的决策及选择理由"}
+  body:not(.a1) table.requirements td:nth-child(6)::before{content:"验收：规则 · 检查 · 证据"}
+  body:not(.a1) table.continuity td:nth-child(3)::before{content:"防止的失效"}
+  body:not(.a1) table.continuity td:nth-child(4)::before{content:"有效运作的证据"}
+  body:not(.a1) table.requirements td:nth-child(n+3)::before,body:not(.a1) table.continuity td:nth-child(n+3)::before,body:not(.a1) table.raci td:nth-child(n+2)::before{display:block;font-size:var(--fs-micro);text-transform:uppercase;letter-spacing:.07em;color:var(--accent);font-weight:800;margin-bottom:5px}
+  body:not(.a1) table.raci{--role1:"任务团队";--role2:"牵头受委任方";--role3:"客户／业主";--role4:"营运／设施管理"}
+  body:not(.a1) table.raci td:nth-child(2)::before{content:var(--role1)}
+  body:not(.a1) table.raci td:nth-child(3)::before{content:var(--role2)}
+  body:not(.a1) table.raci td:nth-child(4)::before{content:var(--role3)}
+  body:not(.a1) table.raci td:nth-child(5)::before{content:var(--role4)}
+  body:not(.a1) table.raci-station{--role2:"牵头获委任方";--role3:"客户信息经理";--role4:"营运 / 设施管理"}
+  body:not(.a1) table.raci-mall{--role2:"Lead appointed party";--role3:"Landlord FM";--role4:"Landlord Leasing"}
+  body:not(.a1) table.raci-campus{--role2:"Lead appointed party";--role3:"Client FM";--role4:"Client Security / EHS"}
+  body:not(.a1) table.diag{display:block}
+  body:not(.a1) table.diag tbody{display:block}
+  body:not(.a1) table.diag tr{display:grid;grid-template-columns:minmax(150px,210px) 1fr;border-bottom:1px solid var(--line)}
+  body:not(.a1) table.diag td{padding:14px;border-bottom:none}
+}
+@media screen and (max-width:1200px){
+  body:not(.a1) .c3{grid-template-columns:1fr}
+  body:not(.a1) .rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  body:not(.a1) .arrow{display:none}
+  body:not(.a1) .pipe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  body:not(.a1) .gate{grid-column:1/-1;width:auto;padding:7px}
+  body:not(.a1) .gate .ga{transform:rotate(90deg);margin:0 0 5px}
+  body:not(.a1) .chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media screen and (max-width:1000px){
+  body:not(.a1) .c2{grid-template-columns:1fr}
+  body:not(.a1) .metarow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body:not(.a1) .metabox:nth-child(2){border-right:none}
+  body:not(.a1) .metabox:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  body:not(.a1) .wmap{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+}
+@media screen and (max-width:760px){
+  body:not(.a1) .quad{grid-template-columns:1fr}
+  body:not(.a1) .q{border-right:none;border-bottom:1px solid var(--line)}
+  body:not(.a1) .q:last-child{border-bottom:none}
+  body:not(.a1) .sh{gap:9px}
+  body:not(.a1) .sh .note{flex-basis:100%;margin-left:35px}
+  body:not(.a1) table.diag tr{grid-template-columns:1fr}
+  body:not(.a1) table.diag td{padding:12px 14px}
+  body:not(.a1) table.diag td:first-child{border-bottom:1px dashed var(--line);background:var(--soft)}
+}
+@media screen and (max-width:600px){
+  body:not(.a1) .card{width:100%;min-height:100vh;margin:0;box-shadow:none}
+  body:not(.a1) header{padding-top:22px;padding-bottom:22px}
+  body:not(.a1) section{padding-top:22px;padding-bottom:22px}
+  body:not(.a1) .rail,body:not(.a1) .pipe{grid-template-columns:1fr}
+  body:not(.a1) .gate{grid-column:auto}
+  body:not(.a1) table.requirements tr,body:not(.a1) table.continuity tr,body:not(.a1) table.raci tr{grid-template-columns:1fr}
+  body:not(.a1) table.requirements td,body:not(.a1) table.continuity td,body:not(.a1) table.raci td{grid-column:1/-1}
+  body:not(.a1) .chips,body:not(.a1) .wmap{grid-template-columns:1fr}
+  body:not(.a1) .metarow{grid-template-columns:1fr}
+  body:not(.a1) .metabox{border-right:none;border-bottom:1px solid var(--line)}
+  body:not(.a1) .metabox:last-child{border-bottom:none}
+  body:not(.a1) .sh .num{width:24px;height:24px}
+  body:not(.a1) .sh .note{margin-left:33px}
+}
+@media print{
+  @page{size:A1 portrait;margin:0}
+  body{background:#fff}
+  .card{width:594mm;min-height:841mm;margin:0;box-shadow:none}
+}
+
+</style>
+<style>:root{--accent:#A81E22;--k:1.0}</style>
+<title>港铁（中环）— RECO7605 第1张卡</title></head>
+<body>
+<div class="card">
+<div class="pgnum">第1张卡，共3张</div>
+
+<header>
+  <div class="eyebrow">RECO7605 &middot; 全生命周期信息管理建议 &middot; 任务选择卡</div>
+  <h1>港铁（中环）</h1>
+  <div class="h1sub">中环站在本卡中被设定为正在营运且安全关键的换乘枢纽，改建及接驳工程为假设性项目情景。<b>香港铁路有限公司（MTR Corporation Limited）</b>被界定为委托方及信息用户。范围覆盖设计、施工及移交阶段中，维持安全、配置控制及可审计营运记录所需的信息。</div>
+  <div class="metarow">
+    <div class="metabox"><div class="k">资产类别</div><div class="v">铁路车站 &mdash; 既有环境、地下、多层</div></div>
+    <div class="metabox"><div class="k">生命周期范围</div><div class="v">设计 &rarr; 施工 &rarr; 移交，以及各阶段接口</div></div>
+    <div class="metabox"><div class="k">治理驱动因素</div><div class="v">安全、配置控制、证据链</div></div>
+    <div class="metabox fit"><div class="k">主要重点</div><div class="v">可供安全审核直接采用的验收证据</div></div>
+  </div>
+</header>
+
+<div class="rail">
+  <div class="stg"><div class="t">设计</div><div class="d">在假定非服务时段内进行方案设计及协调；针对营运中的轨道、牵引供电及信号系统制定各系统特定的净空标准。</div></div>
+  <div class="arrow">&#10142;</div>
+  <div class="stg"><div class="t">施工</div><div class="d">作为项目假设，工程在短暂的过夜封闭时段（possession）内施工；现场偏差须测量、获批并对照现行基线记录。</div></div>
+  <div class="arrow">&#10142;</div>
+  <div class="stg"><div class="t">移交</div><div class="d">启用前，获授权的接收方必须验收记录，且在所有适用的 SSCC/TSSC/EMSD 审查、测试、调试、危害事项结案及法定确认完成后，营运部门必须能根据记录采取行动。</div></div>
+  <div class="arrow">&#10142;</div>
+  <div class="stg" style="border-left-color:#16191d"><div class="t" style="color:#16191d">记录连续性</div><div class="d">功能位置及资产类别持续沿用；更换时赋予部件实例新 ID，并建立前代/后继链接及安全证据。</div></div>
+</div>
+
+<section>
+  <div class="sh"><div class="num">1</div><h2>选定背景</h2><div class="note">组织 &middot; 资产 &middot; 项目 &middot; 持份者 &mdash; 简报要求界定的四个层面</div></div>
+  <div class="quad">
+    <div class="q"><div class="qt">组织背景</div><ul>
+      <li><b>公共价值与商业延续。</b> MTRCL 为上市铁路营运机构；服务延续性、表现及维修均十分重要，而铁路安全职责源自法定框架，并非自愿承担。</li>
+      <li>项目组合层面问题：信息故障可能加剧非计划的车站中断，因此 OIR（组织信息要求）以可用性、配置及安全保证为核心。</li>
+      <li>公开资料确认港铁采购 CADD/BIM 服务，但并未确认内部标准的现行名称、版本或范围。该等文件一经授权、纳入版本控制并提供给投标者，即可在招标中以引用方式使用。</li>
+    </ul></div>
+    <div class="q"><div class="qt">资产背景</div><ul>
+      <li>中环站由港岛线及荃湾线服务，并经通道连接由东涌线及机场快线服务的香港站。迪士尼乐园乘客须在欣澳转车，而非在香港站转车。该资产包括深层大堂、隧道及密集而隐蔽的机电（M&amp;E）主干。</li>
+      <li>铁路营运设施与商业或出租物业可能适用不同的所有权、管理、保存及出入规则；实际物业及 O&amp;M 边界必须确认。</li>
+      <li>在本情景中，现有结构被视为长寿命资产。设计寿命及地下公用设施记录的可靠性属于客户须确认的输入，并非公开事实。</li>
+    </ul></div>
+    <div class="q"><div class="qt">项目背景</div><ul>
+      <li><b>项目情景：</b> 车站在营运期间进行改建及接驳工程，并假定生产性施工落在过夜非服务封闭时段内。</li>
+      <li>因此，排序及阶段安排信息与几何信息具有同等的决策重要性；封闭时段的频率及持续时间须由项目确认。</li>
+      <li>分阶段移交使各区可逐步启用，因此资产记录必须在明确划分的范围内可验收，而非仅在项目结束时验收。</li>
+    </ul></div>
+    <div class="q"><div class="qt">持份者背景</div><ul>
+      <li><b>委托方一方（假设）：</b> MTRCL 项目、营运/设施、安全与合规及信息管理团队，以及适用时经确认的物业或租赁实体。</li>
+      <li><b>供应链：</b> 牵头设计顾问、总承办商、机电（E&amp;M）分包商，以及轨道、牵引供电及信号系统专业工程包。</li>
+      <li><b>外部及保证：</b> 其他工程发起人、EMSD（机电工程署）及消防处按各自法定职能参与；独立安全评估员、安全审核员及危险日志审阅员仅按项目保证计划中的委任及界定参与。</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><div class="num">2</div><h2>信息诊断</h2><div class="note">现行实践 &middot; 问题 &middot; 决策需要 &middot; 预期用途 &middot; IT 生态系统</div></div>
+  <table class="diag">
+    <tr><td>现行实践<span>待确认的基线假设</span></td><td>假定已有专业标准及图纸命名惯例。该等文件不会仅因属内部文件而失去投标资格：一经授权、纳入版本控制并提供给投标者，委托方可引用该等文件。模型、图纸、明细表及 O&amp;M 手册可经项目文件系统提交，而资产数据则在 CMMS（计算机化维修管理系统）中另行维护。铁路工程适用法定营运风险评估框架；本处假定移交时的现场核实主要依赖目视检查及电子表格核对表，实际流程须由客户确认。</td></tr>
+    <tr><td>痛点<span>已核实压力及待测试失效模式</span></td><td><b>已核实的业务压力，并非车站层面结论。</b> 港铁《2025年报》指出，资产老化及在营运铁路沿线协调维修和复杂工程，是维持安全、可靠及具韧性网络的主要挑战；复杂设计及与现有网络重大系统整合，亦带来项目计划及成本控制挑战（<i>风险管理</i>，PDF 第107页）。《2026中期报告》指出，数据分析及自动化使轮对维修保养时间由约3&ndash;4个工作日缩短至约10小时（<i>智慧出行、营运及维修</i>，PDF 第16页）。因此，在本假设的中环站项目中，信息管理问题是确保配置、接口、测试及资产身份信息从设计持续至移交。版本含糊、模型与图纸不匹配、属性空缺及 CMMS 重复录入均为需测试的失效模式，并非公开证实的中环站既有缺陷。<div style="font-size:var(--fs-micro);color:var(--ink3);margin-top:5px"><b>来源：</b>港铁《2025年报》「风险管理」，PDF 第107页；港铁《2026中期报告》「智慧出行、营运及维修」，PDF 第16页。</div></td></tr>
+    <tr><td>决策需要<span>决策权限、事项及时间</span></td><td><b>设计：</b> 方案是否避开营运设备，并能在已确认的封闭时段内施工？ <b>协调：</b> 残余接口风险对下一阶段是否可接受？ <b>施工：</b> 安装是否符合批准，且每项偏差是否均有负责人并已关闭？ <b>移交：</b> 营运部门能否使用已验收的记录进行登记、隔离及响应？ <b>配置：</b> 此项改动能否纳入现行营运基线，哪个机构有权批准？</td></tr>
+    <tr><td>信息预期用途<span>交付成果的用途</span></td><td>项目安全保证证据 &middot; 现场冻结前的碰撞及净空解决 &middot; 封闭时段及阶段安排规划 &middot; 资产登记及维修计划设置 &middot; 紧急及隔离程序 &middot; 合约验收及付款 &middot; 后续状况及失效分析。每项用途所需的粒度不同，因此单一统一的模型深度无法满足所有用途。</td></tr>
+    <tr><td>IT 生态系统<span>待确认及连接的系统</span></td><td>拟议项目 CDE（共用数据环境）&middot; BIM 建模工具及联邦协调模型 &middot; 作为接收系统的资产登记册/CMMS &middot; 用于营运设备的 BMS 及 SCADA &middot; 用于现状的测量及实景采集。 <b>假定的关键约束是接收系统：</b> 现场设计及标识必须适配已确认的 CMMS 及营运流程，而不仅是建模工具。</td></tr>
+  </table>
+</section>
+
+<section>
+  <div class="sh"><div class="num">3</div><h2>信息要求及交付成果</h2><div class="note">任务 1 &mdash; 可测试的要求及选择理由</div></div>
+  <table class="requirements">
+    <thead><tr>
+      <th style="width:36px">ID</th>
+      <th style="width:404px">要求 &mdash; 里程碑、提供方、内容及形式</th>
+      <th style="width:104px">类型及里程碑</th>
+      <th style="width:78px">信息需求层级（LOIN）</th>
+      <th style="width:404px">支持的决策及选择理由</th>
+      <th style="width:430px">验收 &mdash; 规则 &middot; 检查 &middot; 证据</th>
+    </tr></thead>
+    <tbody>
+      <tr><td class="idc">IR-01</td>
+        <td><b>接口净空包络登记册。</b> 在协调关卡，牵头获委任方须在联邦模型及经签署的明细表中，为每个新增或改动构件提供信息；该构件与营运轨道、牵引供电或信号系统的距离须在 <b>项目筛查阈值 900&nbsp;mm 以内</b> ，并须提供该构件的协调位置、参考面、动态包络、适用的系统特定标准及残余净空余量。客户须在关卡前于 EIR 中发出数值容差及 priority-1 定义；900&nbsp;mm 为项目假设，并非法定净空。</td>
+        <td><span class="tag ac">PIR</span><span class="tag">EIR</span><br>客户 &rarr; 牵头获委任方<br>协调关卡</td>
+        <td><b>G</b> 已协调<br><b>A</b> 区域、标准、余量、负责人<br><b>D</b> 净空明细表</td>
+        <td>决定设计能否通过现场冻结关卡。由于该决策涉及空间，因此需要几何信息，但不需要现有构件内部信息。轨道、供电及信号系统须采用各自标准，因为一项通用净空标准无法代表所有营运风险。</td>
+        <td>规则：对照已发出的数值标准，未解决的 priority-1 碰撞为零 &middot; 检查：自动碰撞测试，加上对动态包络的胜任审查 &middot; 证据：经签署的净空明细表；每项残余碰撞均列明具名验收负责人、理由及复核日期</td></tr>
+      <tr><td class="idc">IR-02</td>
+        <td><b>与封闭时段关联的 4D 阶段安排模型。</b> 招标时，每名潜在投标者须采用客户假定的时段类型及容量提供指示性 4D 计划。获委任后，承办商须为每个已确认的封闭时段，以详细 4D 模型取代，展示设置、进出、隔离、施工、测试、清场、交还、应急安排及营运服务接口。未确认的时段必须保持为假设，不得当作实际封闭时段呈现。</td>
+        <td><span class="tag ac">PIR</span><span class="tag">EIR</span><br>客户 &rarr; 投标者，再到承办商<br>招标 &rarr; 阶段批准</td>
+        <td><b>G</b> 区域体积<br><b>A</b> 日期、持续时间、进出、状态<br><b>D</b> 阶段安排及交还计划</td>
+        <td>测试工程能否在可用非服务时间内建成。招标阶段的指示性证据与获委任后的详细规划服务不同决策；年度封闭时段次数未经确认，不作为假定值。在该决策中，计划模拟比详细产品模型更有用。</td>
+        <td>规则：每个工程包均能纳入已确认时段，或有获批例外；所有营运服务及交还接口均已呈现 &middot; 检查：4D 模拟及营运部门审查 &middot; 证据：受版本控制的计划、例外关闭记录及经签署的阶段批准</td></tr>
+      <tr><td class="idc">IR-03</td>
+        <td><b>可维修单元身份及责任集。</b> 每次发出模型时，客户须发出 AIR/PIR，获委任方须采用客户提供的信息标准实施委任书中的 EIR。对于每项可维修资产，获委任方须记录功能位置、资产类别、设备实例 ID、相关的 BMS/控制点 ID，以及与业主、管理方、占用方、维修方、责任方、信息所有权角色及保管人的关系。该标准须界定标识模式、唯一性范围及更换规则。</td>
+        <td><span class="tag ac">PIR</span><span class="tag">AIR</span><span class="tag">EIR</span><br>客户 &rarr; 获委任方<br>设计 &rarr; 移交</td>
+        <td><b>G</b> 仅位置<br><b>A</b> ID、角色、职责关系<br><b>D</b> 标准及例外参考</td>
+        <td>身份将检查、缺陷历史、工单及分析联系起来。单一业主标志无法代表多个营运及合约角色，明确的关系记录则可以。自设计阶段记录该等关系，可避免施工阶段再行重建。</td>
+        <td>规则：每个可维修项目均有功能位置、资产类别及唯一实例 ID；责任关系明确 &middot; 检查：对照已发出标准进行完整性、重复及模式测试 &middot; 证据：验证报告及已关闭的例外登记册</td></tr>
+      <tr><td class="idc">IR-04</td>
+        <td><b>紧急及隔离信息包。</b> 在调试、移交时，以及任何配置改动、安全测试或定期复核后，承办商及营运部门须为每个新增或位置迁移的系统提供受控离线信息包：隔离位置及方法、进出路线、面板/电路、负责营运团队、版本、复核日期及设备兼容性。AIR 须界定变更触发条件、复核间隔、搜索范围、同步期限、状态核实方法及回写规则。该信息包仅为辅助工具，并非设备实时状态或行动授权：受训的获授权人员必须遵循获批程序，在需要时核实可靠的实时状态；若状态无法确认，须采用既定的安全后备安排。</td>
+        <td><span class="tag ac">PIR</span><span class="tag">AIR</span><span class="tag">EIR</span><br>客户 &rarr; 承办商及营运部门<br>调试 &rarr; 营运</td>
+        <td><b>G</b> 参考视图<br><b>A</b> ID、关键性、角色、版本<br><b>D</b> 核对表、照片</td>
+        <td>支持决定维持某区域开放还是关闭，并支持值勤人员在夜间安全行动。在事件处置期间，受控且最新的离线摘录比完整联邦模型更易使用。</td>
+        <td>规则：当前获批信息包可在已发设备上离线搜索，按既定触发条件更新，且仅按获批的状态核实及安全后备程序使用 &middot; 检查：离线用户测试、过期版本挑战及配置核对 &middot; 证据：测试记录、版本/复核日志、程序参考及去重后的同步回写记录</td></tr>
+      <tr><td class="idc">IR-05</td>
+        <td><b>申报不确定性的竣工记录。</b> 承办商须将范围内的隐蔽及既有构件分类为可扫描获取、不可进入、推定或安全关键。承办商须在适当情况下提供实景采集，并提供载明方法、置信度、容差及抽样率的不确定性登记册。即使详细几何信息在其他情况下被排除，安全关键的隐蔽结构、净空及接驳状况仍须遵循获批的验证例外。</td>
+        <td><span class="tag ac">PIR</span><span class="tag">EIR</span><span class="tag">AIR</span><br>客户 &rarr; 承办商<br>施工 &rarr; 移交</td>
+        <td><b>G</b> 已测量或已申报<br><b>A</b> 类别、方法、置信度、容差<br><b>D</b> 点云、扫描及测试记录</td>
+        <td>在既有状况无法核实时，申报的不确定性比假定的尺寸更可靠。不可进入几何信息的排除，不免除对安全关键状况的验证。</td>
+        <td>规则：每个范围内的隐蔽构件均有可观测性类别、方法及置信度；安全关键例外具有获批证据 &middot; 检查：抽样复测及对不确定性登记册的胜任审查 &middot; 证据：模型关卡处的验证报告及已关闭例外</td></tr>
+      <tr><td class="idc">IR-06</td>
+        <td><b>保修、测试及认证链接。</b> 移交前，承办商须为每项适用资产填写六个字段： <b>资产 ID、安装日期、制造商、型号、序列号及保修届满日期</b>，并建立可解析的测试、调试、法定及 O&amp;M 记录链接。强制及 N/A 规则须按资产类别界定；缺陷责任期及保修期须遵循实际合约及制造商条款。</td>
+        <td><span class="tag ac">PIR</span><span class="tag">AIR</span><span class="tag">EIR</span><br>客户 &rarr; 承办商<br>移交</td>
+        <td><b>G</b> 无新增<br><b>A</b> 6 个字段、适用性<br><b>D</b> 证书、手册</td>
+        <td>保修数据缺失可能带来索赔及追索风险。该等字段仅在适用合约及制造商条款下支持维护及合约追索。</td>
+        <td>规则：字段完整，或按资产类别有理由列为 N/A &middot; 检查：安装/调试日期不在未来，适用时保修到期日更晚，链接可解析，且适用的法定/测试记录已关闭 &middot; 证据：验证及链接报告、调试及危害事项结案参考，以及所需的法定确认；任何付款扣留必须属明确合约条款</td></tr>
+      <tr><td class="idc">IR-07</td>
+        <td><b>配置改动及偏差登记册。</b> 从设计前基线，历经设计冻结、施工、紧急现场改动、移交及营运，每项偏离获批信息的偏差均须记录原因、安全/改动类别、临时或永久状态、批准机构、受影响资产/空间、由此产生的模型及图纸修订、相关 NCR/RISC 参考及关闭证据。在具备胜任的设计及安全批准，并记录任何所需的客户或监管同意之前，不得实施任何偏差。AIR/PIR 须界定批准路径，包括紧急安全处置、即时通知及继续施工前的正式复核；EIR 须约束每名获委任方。</td>
+        <td><span class="tag ac">PIR</span><span class="tag">AIR</span><span class="tag">EIR</span><br>客户 &rarr; 所有获委任方<br>基线 &rarr; 营运</td>
+        <td><b>G</b> 改动处<br><b>A</b> 类别、批准人、关闭<br><b>D</b> 批准及检查记录</td>
+        <td>未记录的改动可能成为不可见的营运危险，因此配置控制超出一般文件管理的范围。仅从设计冻结开始，会遗漏早期及紧急改动。</td>
+        <td>规则：每项偏差一条可追溯记录，并记录实施暂停点、批准及关闭证据 &middot; 检查：模型/图纸/登记册核对、安全改动抽样，以及测试未获批准工程不能通过放行关卡 &middot; 证据：经签署的改动日志、同意参考及紧急路径记录；重复拒收次数仅为过程指标，并非关闭证据</td></tr>
+      <tr><td class="idc">IR-08</td>
+        <td><b>可接入 CMMS 的转移数据集。</b> 每次分阶段移交时，获委任方须按客户确认的接收数据结构交付资产数据，包括受控值、单位、父子规则及交换格式。功能位置及资产类别持续沿用，但更换设备须获新实例 ID，并链接至前代及后继。在生产导入前，各参与方须就沙盒 CMMS 测试的样本量、映射版本、错误阈值及签批达成一致。</td>
+        <td><span class="tag ac">PIR</span><span class="tag">AIR</span><span class="tag">EIR</span><br>客户 &rarr; 获委任方<br>分阶段移交</td>
+        <td><b>G</b> 简化<br><b>A</b> 完整登记册及关系<br><b>D</b> 仅链接</td>
+        <td>可用性取决于接收流程。核对表完整但无法导入的数据集会令成本转移给技术人员。在建模前商定映射可支持导入并保留更换历史。</td>
+        <td>规则：数据结构及映射版本符合要求，受控字段有效，更换谱系完整 &middot; 检查：自动验证，以及按约定错误阈值进行沙盒导入 &middot; 证据：符合性报告、导入日志及营运部门签批</td></tr>
+    </tbody>
+  </table>
+  <div class="callout"><b>明确排除。</b> 不可进入地面的详细几何信息、衬砌后方的结构几何信息及非维修饰面的详细几何信息 <b>通常无需提供</b>；身份及位置通常已足够。该排除不适用于安全关键的隐蔽结构、净空、接驳或风险评价要求获批验证的竣工状况。过度建模会增加成本、维修负担及保安风险；LOIN 是经审慎推算得出的最低要求，而非一概免除证据。</div>
+</section>
+
+<section>
+  <div class="sh"><div class="num">4</div><h2>协作交付及保证</h2><div class="note">任务 2 &mdash; 制作、交换、审查、授权、验收、责任、保证</div></div>
+  <div class="pipe">
+    <div class="node"><div class="nt">WIP</div><div class="nd">每个任务团队在各自工作空间工作并承担责任。其他团队不得将进行中的工作当作已批准工作来依赖。</div></div>
+    <div class="gate"><div class="ga">&#8594;</div><div class="gt">检查 &middot; 审查 &middot; 批准</div><div class="gd">发起任务团队</div></div>
+    <div class="node"><div class="nt">Shared</div><div class="nd">受控、通常只读的空间，用于参考、协调及预先审查。允许用途及访问均予记录；被拒绝或修订的信息返回 WIP。</div></div>
+    <div class="gate"><div class="ga">&#8594;</div><div class="gt">牵头审查 &middot; 客户授权</div><div class="gd">牵头获委任方 &rarr; 委托方</div></div>
+    <div class="node"><div class="nt">Published</div><div class="nd">由委托方为指定用途授权。交付成果随后可能在指定关卡验收；发布与验收仍属不同记录。</div></div>
+    <div class="gate"><div class="ga">&#8644;</div><div class="gt">跨流程日志</div><div class="gd">所有状态 &middot; 记录经理</div></div>
+    <div class="node"><div class="nt">Archive</div><div class="nd"><b>第四个 CDE 状态，用于不可变更的审计及保存，并非活跃制作工作空间，也不仅是 Published 的终点。</b> 日志记录 WIP、Shared 及 Published 的每次转换、版本、审查、发布及验收，以支持审计、收尾及保存。</div></div>
+  </div>
+  <div class="cols c2">
+    <div class="blk"><h3>责任分配</h3>
+      <table class="raci raci-station">
+        <thead><tr><th>活动</th><th>任务团队</th><th>牵头获委任方</th><th>客户信息经理</th><th>营运 / 设施管理</th></tr></thead>
+        <tbody>
+          <tr><td>制作信息</td><td><b>Responsible（负责执行）</b></td><td><b>Accountable（最终负责）</b></td><td>Consult（咨询）</td><td>Consult（咨询）</td></tr>
+          <tr><td>检查准确性及完整性</td><td><b>Responsible（负责执行）</b></td><td><b>Accountable（最终负责）</b></td><td>Consult（咨询）</td><td>Consult（咨询）</td></tr>
+          <tr><td>对照标准审查</td><td>Support（支持）</td><td><b>Responsible（负责执行）</b></td><td><b>Accountable（最终负责）</b></td><td>Consult（咨询）</td></tr>
+          <tr><td>批准进入 Shared</td><td><b>Accountable（最终负责）/ Responsible（负责执行）</b></td><td>Consult（咨询）</td><td>Inform（知会）</td><td>Inform（知会）</td></tr>
+          <tr><td>审查并授权提交</td><td>Inform（知会）</td><td><b>Accountable（最终负责）/ Responsible（负责执行）</b></td><td>Consult（咨询）</td><td>Inform（知会）</td></tr>
+          <tr><td>授权发布至 Published</td><td>Inform（知会）</td><td><b>Responsible（负责执行）</b></td><td><b>Accountable（最终负责）</b></td><td>Consult（咨询）</td></tr>
+          <tr><td>在关卡验收/拒绝</td><td>Consult（咨询）</td><td><b>Responsible（负责执行）</b></td><td>Consult（咨询）</td><td><b>Accountable（最终负责）</b></td></tr>
+          <tr><td>导入资产记录</td><td>Inform（知会）</td><td>Consult（咨询）</td><td>Consult（咨询）</td><td><b>Accountable（最终负责）/ Responsible（负责执行）</b></td></tr>
+          <tr><td>配置 CDE 及权限</td><td>Consult（咨询）</td><td>Consult（咨询）</td><td><b>Accountable（最终负责）/ Responsible（负责执行）</b></td><td>Consult（咨询）</td></tr>
+          <tr><td>授权营运改动</td><td>Consult（咨询）</td><td>Consult（咨询）</td><td>Inform（知会）</td><td><b>Accountable（最终负责）/ Responsible（负责执行）</b></td></tr>
+        </tbody>
+      </table>
+      <div class="callout" style="margin-top:11px">牵头获委任方审查不等于客户授权发布至 Published；授权不等于验收，验收也不等于导入 CMMS。该矩阵为建议：项目执行计划必须确认委托方代表、每项交付成果的验收方及营运改动授权方。若客户信息经理拥有验收权限，矩阵必须在发出前调整。</div>
+    </div>
+    <div class="blk"><h3>保证安排</h3>
+      <ul>
+        <li><b>每个关卡均须进行的审查。</b> 任务团队检查并批准发布至 Shared；牵头获委任方对照 EIR、验收标准及 LOIN 审查交付成果；随后委托方对照同一 EIR、验收标准及 LOIN 复核，并授权发布至 Published。合约验收为独立决定。</li>
+        <li><b>受控提交及针对资产的保证。</b> 授权渠道 &rarr; 语法、命名、数据结构及元数据审计 &rarr; 对照约定的验收视图进行空间及接口审查 &rarr; 负责资产或信息所有权角色签批。配置控制、安全相关接口及紧急响应证据须有具名审查员负责。</li>
+        <li><b>在数量使人工审查流于形式时采用自动检查：</b> 命名、强制属性、重复项、受控值、链接解析、标识模式及更换谱系检查均在提交前运行。</li>
+        <li><b>在此基础上进行基于风险的胜任人工审查：</b> 安全关键及营运上重要的系统须全面审查；剩余信息按约定抽样及规则检查。自动化不取代技术、安全或消防及疏散判断。</li>
+        <li><b>状态与适用状态不同。</b> CDE 状态为 WIP、Shared、Published 及 Archive；Archive 同时提供跨流程日志。适用性及允许用途为独立的项目代码，须与客户约定，而非假定采用港铁或 UK National Annex 代码。</li>
+        <li><b>拒收日志作为治理工具：</b> 记录类别、规则、负责人、到期日、关闭证据及重复拒收次数，并反馈以制定更清晰的要求。</li>
+        <li><b>仅在合约规定时实施商业控制。</b> 若委任书有规定，付款可与已核实的信息关卡挂钩；本卡并不假定该机制已经存在。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><div class="num">5</div><h2>信息延续性及可用性</h2><div class="note">任务 3 &mdash; 三个阶段的检查、转移、转换、集成、更新及维护</div></div>
+  <table class="continuity">
+    <thead><tr><th style="width:150px">机制</th><th style="width:530px">如何在设计、施工及移交之间运作</th><th style="width:470px">在此资产上防止的失效</th><th style="width:286px">有效运作的证据</th></tr></thead>
+    <tbody>
+      <tr><td><b>检查</b></td><td>要求项目从首次模型发出起即附有规则、检查及明确验收证据，而非仅在移交时提供。分阶段交付表列明每个阶段必须可核实的内容。</td><td>在吊顶封闭后才发现缺陷，届时纠正须拆除而非现场改动。</td><td>每次发出的验证及符合性报告；例外登记册。</td></tr>
+      <tr><td><b>转移</b></td><td>一个受治理的 CDE 保留项目信息的审计谱系。移交改变受控容器的状态、保管、管理责任及允许用途；法定所有权仅可经协议改变。客户确认的 CMMS 或资产登记册为营运记录系统，接收经映射的交换数据，而非假定将同一容器重新上传。</td><td>信息散落于项目及资产系统且彼此无路径，或假定移交会自动转移所有权。</td><td>传送及修订日志；CDE 容器谱系；交换/映射以及权利/管理责任参考。</td></tr>
+      <tr><td><b>转换</b></td><td>项目模型 <b>经过滤</b>，而非复制：几何信息简化为边界及位置，属性转为资产登记册，文件转为链接记录。只有经核实并获准用于营运的信息，才通过受控的 PIM-to-AIM/CMMS 交换传递；合约验收及 CMMS 导入仍分别提供证据。</td><td>设施管理无法搜索、营运上不可用的施工模型归档，以及靠人工重复录入填充的 CMMS。</td><td>在建模开始前由营运部门签批的逐字段映射表；核对及导入日志。</td></tr>
+      <tr><td><b>集成</b></td><td>功能位置、资产实例、BMS/控制点、隔离安排及证书通过明确关系链接，而非强行纳入一个 GUID。车站毗邻出租物业时，须记录所有权、管理及职责关系，而非从位置推断。</td><td>技术人员无法判断哪一方负责、更换设备继承错误历史，或重复记录各自独立维护。</td><td>对齐模型、CMMS 及控制点参考的关系及核对报告；现场抽样检查。</td></tr>
+      <tr><td><b>更新</b></td><td>闭环流程：现场改动在 CDE 中以移动表单记录 &rarr; 同步 &rarr; 验证 &rarr; 回写至主记录，每个字段只有一名批准人及一条更新路径。空间及网络几何信息仅在物理拓扑改变时更新。</td><td>记录与现场状况偏离，导致营运期间对记录的信任及查阅减少。</td><td>载明具名批准人及日期的修订历史；定期对照现场抽查。</td></tr>
+      <tr><td><b>维护</b></td><td>功能位置及资产类别持续沿用；更换设备获新实例 ID，并链接至前代及后继。受治理的登记册、开放导出及数据字典在软件更换后仍可读取；迁移及恢复测试按服务寿命安排，而非按假定的许可有效期安排。</td><td>供应商锁定、归档无法读取，或更换设备错误继承旧实例的身份、状况及保修历史。</td><td>成功的恢复及迁移测试；可读取的开放导出；数据字典；更换历史报告。</td></tr>
+    </tbody>
+  </table>
+  <div class="cols c2" style="margin-top:16px">
+    <div class="blk"><h3>验收前须完成的可用性测试</h3>
+      <ul>
+        <li><b>查找</b> &mdash; 明确界定的用户组在两分钟及三次导航步骤内找到正确资产，并使模型与现场标签相匹配。</li>
+        <li><b>行动</b> &mdash; 用户无需重复录入身份数据即可发出工单或取得隔离程序。</li>
+        <li><b>证明</b> &mdash; 从资产记录中以一次查询取得手册、测试证书及保修信息。</li>
+        <li><b>更新</b> &mdash; 已完成的改动经受控路径返回，并在约定服务水平内关闭，且批准人及修订可追溯。</li>
+      </ul>
+      <div class="callout" style="margin-top:9px"><b>批准不等于可用。</b> 四项测试只有在执行计划中记录用户组、样本量、任务时间、检索步骤及通过阈值后，才成为验收证据。</div>
+    </div>
+    <div class="blk"><h3>此资产特有的延续性风险</h3>
+      <ul>
+        <li><b>分阶段启用打破单一移交事件。</b> 信息必须在划分的范围内可验收，因此由交付时间表而非项目结束日期决定验收点。</li>
+        <li><b>一个车站箱体内存在多个角色。</b> 铁路营运、物业、租赁、维修及信息保管可能由不同实体或团队承担；因此责任关系必须从设计阶段起明确，不得简化为单一所有权标志。</li>
+        <li><b>封闭时段内的接触。</b> 若检查员只能在封闭时段接触构件，则检查流程本身 &mdash; 受训检查员、标准表格、资产代码 &mdash; 必须作为信息系统的一部分加以界定，否则移交后可能无法重新生成数据。</li>
+        <li><b>紧急响应要求。</b> 关键程序必须可离线取得，但信息包不能证明当前隔离或设备状态，也不授权行动。修订检查、受训的获授权人员、需要时可靠的实时状态及既定的安全后备方案均为强制要求。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section style="border-bottom:none">
+  <div class="sh"><div class="num">6</div><h2>评估及论证</h2><div class="note">任务 4 &mdash; 与所选客户背景的契合</div></div>
+  <div class="cols c3">
+    <div class="blk"><h3>预期价值</h3><ul>
+      <li>在决策时提供状况、关键性及隔离信息以支持相关决策；非计划中断的任何减少须经试点测量验证。</li>
+      <li>接口风险在现场开放前于模型中处理，检查完成时有助于减少返工。</li>
+      <li>关联的保修属性在适用条款允许索赔的前提下，支持合约追索及缺陷管理。</li>
+      <li>尽早确定身份及数据结构可减少移交阶段的再收集；节省额度须经项目验证。</li>
+      <li>为安全及法定审查提供可追溯的证据基础。</li>
+      <li>同一结构化记录可支持后续状况及失效分析，无需另设数据收集项目。</li>
+    </ul></div>
+    <div class="blk"><h3>实际可行性</h3><ul>
+      <li><b>建立在已确认能力之上。</b> 公开资料显示港铁采购 CADD/BIM 服务。但在承诺对齐之前，项目仍须取得并确认适用的内部标准、编码结构、接收数据结构及现行系统。</li>
+      <li><b>早期工作针对性明确。</b> 数据结构映射、要求起草及 CDE 配置在建模前进行，预计成本低于事后纠正；应通过试点核实该估算。</li>
+      <li><b>对经验丰富的供应链而言比例适当。</b> 该套要求依赖既有的协调、测量、配置及资产数据实践，但每项交付成果仍须项目特定的方法及验收标准。</li>
+      <li><b>按交付阶段排序。</b> 分阶段交付将最终设备数据延至后续阶段，避免出现常见的一类不合规。</li>
+      <li><b>仅在纳入后才可执行。</b> 要求通过委任书、租约或其他治理协议，以及任何明确界定的关卡或付款机制约束各参与方；拟议要求不会自行执行。</li>
+    </ul></div>
+    <div class="blk"><h3>假设及限制</h3><ul>
+      <li><b>已核实公开事实：</b> MTRCL 为上市公司；Cap. 556 第 4 条授予铁路经营权；中环站由港岛线及荃湾线服务，并连接香港站以转乘东涌线及机场快线；迪士尼乐园转车点为欣澳。</li>
+      <li><b>已核实通用框架：</b> EMSD 监管铁路安全，新建或改建铁路工程遵循安全评估流程。具体评估员、审核员、审阅员及消防处角色必须来自项目保证计划。</li>
+      <li><b>已核实证据及能力：</b> 港铁采购 CADD/BIM 服务。红磡调查涉及主要在 2015&ndash;2016 年进行的工程，发现有限度的钢筋切断及未经批准的改动，并强调管理、检查及记录失效，而非数字系统原因。</li>
+      <li><b>未经公开核实：</b> 中环站租赁链、封闭时段频率、内部标准名称及版本、100 年设计寿命、地下记录可靠性、CMMS 数据结构、现行移交实践及项目特定安全角色。</li>
+      <li><b>项目假设：</b> 过夜封闭时段、分阶段启用、招标前由客户提供 CDE、各系统特定净空及建议的责任矩阵。每项均须在项目文件中确认。</li>
+      <li><b>限制：</b> CDE 管理信息，但不控制时间、成本或范围，也不能单靠 CDE 防止迟交、冗长审查或延迟决策。</li>
+      <li><b>限制：</b> 正式流程可被非正式分享绕过；控制既靠技术，也靠文化。</li>
+      <li><b>限制：</b> 要求清单会随组织关注事项扩展，因此本套要求与所选生命周期范围相称，并须按每次委任重新审视。</li>
+      <li><b>限制：</b> 持续管理有实际成本；若无具名负责人，无论移交质量如何，记录都会退化。</li>
+    </ul></div>
+  </div>
+  <div class="chips">
+    <div class="chip"><div class="ct">商业及合约</div><div class="cd">要求说明内容，执行计划建议执行方式。AIR/PIR/EIR 内容只有在纳入相关委任书、租约或协议后才具有约束力。模型与图纸的优先顺序、层级边界、验收权限及任何付款关卡必须在开工前确定。</div></div>
+    <div class="chip"><div class="ct">持份者能力</div><div class="cd">专业工程包经验、团队规模及非正式知识均为假设，须通过委任前能力及容量评估验证。随后须按实际获委任团队调整建议重点，即身份及链接纪律，以及已计成本的培训及动员支持。</div></div>
+    <div class="chip"><div class="ct">信息负担及成本</div><div class="cd">通过要求属性而非几何信息、分阶段交付，以及让团队在提交前纠正的自动检查，可减轻负担。明确的排除声明记录了范围边界。</div></div>
+    <div class="chip"><div class="ct">互操作性</div><div class="cd">在原生可编辑格式之外提供开放、供应商中立的交换，保护记录免受单一供应商依赖，并让接收系统主导数据结构。原生文件仍为工作副本；开放导出为持久副本。</div></div>
+    <div class="chip"><div class="ct">保安及访问</div><div class="cd">保安分类在分享前对车站布局、公用设施路由及关键系统信息分类。信息/保安协议须指明分类权限机构，并控制最小权限、外部及离线导出批准、撤销、保存/法律保全、审计、网络事故处理及恢复。涉及个人资料时，PDPO 的目的限制、合法依据、最小化、访问、保存/删除及事故处理独立适用于所有 CDE 状态。</div></div>
+    <div class="chip"><div class="ct">更广泛组织重用</div><div class="cd">要求模式、验收规则及责任逻辑经核实后可跨车站重用。几何标准、封闭时段假设、接收数据结构、营运角色及法定所有权边界仍属项目特定。</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft">评分对应关系</div>
+  <div class="wmap">
+    <div class="w"><div class="wp">25%</div><div class="wl">信息要求及交付成果 &mdash; 第 2 及第 3 节，包括明确排除项</div></div>
+    <div class="w"><div class="wp">25%</div><div class="wl">协作交付及保证 &mdash; 第 4 节、CDE 状态、责任矩阵、关卡</div></div>
+    <div class="w"><div class="wp">20%</div><div class="wl">延续性及可用性 &mdash; 第 5 节、六项机制及四部分可用性测试</div></div>
+    <div class="w"><div class="wp">15%</div><div class="wl">评估及论证 &mdash; 第 6 节、价值、可行性、假设、限制</div></div>
+    <div class="w"><div class="wp">15%</div><div class="wl">沟通 &mdash; 报告、支持材料及最长三分钟的执行摘要视频</div></div>
+  </div>
+  <div class="fnote"><b>工作顺序。</b> 业务目标 &rarr; 决策 &rarr; 信息问题 &rarr; 要求 &rarr; 制作及核实 &rarr; 审查及验收 &rarr; 使用 &rarr; 维护及反馈。每项要求均可追溯至具名决策；任何事项均不从模型、平台或标准开始。BIM、CDE 及分析作为载体，因应已识别的需要而选用。 <b>评分说明：</b> 五项权重分配的是 60% 课程作业部分，而非整个课程。 <b>提交命名：</b> Group 2 &ndash; 报告 &middot; Group 2 &ndash; 视频 &middot; Group 2 &ndash; [学生姓名] &ndash; 陈述 &middot; Group 2 &ndash; [学生姓名] &ndash; 同侪互评。中期：最多两页 A4；正式简报注明 2026 年 11 月 29 日 23:39，而课程幻灯片显示 23:59，因此须遵循最终的 Moodle/课程通知。最终：2026 年 12 月 13 日 23:59，经 Moodle 提交。视频：MP4，最长三分钟，最大 500 MB，须配旁白。</div>
+</footer>
+</div>
+<script>
+(function () {
+  if (new URLSearchParams(window.location.search).has("a1")) {
+    document.body.classList.add("a1");
+  }
+})();
+
+</script>
+</body></html>
